@@ -57,7 +57,7 @@ jobs:
       # NEXT_PUBLIC_* di-inline saat build → image dibangun per environment (dokumen 07 §1)
       - name: Build & push image
         id: build
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: true
