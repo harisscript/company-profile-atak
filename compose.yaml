@@ -1,6 +1,6 @@
 # Basis (production-like): app + nginx — docs/planning/07-docker-deployment.md §5
 # Lokal:  docker compose -f compose.yaml -f compose.dev.yaml up
-# Server: IMAGE_TAG=sha-xxxx docker compose -f compose.yaml -f compose.prod.yaml up -d
+# Server: docker/scripts/deploy.sh ghcr.io/harisscript/company-profile-atak:production-sha-xxxx@sha256:…
 name: attack-web
 
 services:
@@ -22,7 +22,7 @@ services:
     # tanpa `ports:` — hanya bisa diakses lewat nginx
 
   nginx:
-    image: nginx:1.28-alpine # TODO(R1): pin digest
+    image: nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236 # digest diperbarui Dependabot
     depends_on:
       app:
         condition: service_healthy

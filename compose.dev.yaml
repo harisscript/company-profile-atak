@@ -4,7 +4,7 @@
 services:
   app:
     build: !reset null
-    image: node:24-alpine
+    image: node:24-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54
     working_dir: /app
     command: sh -c "npm ci && npm run dev -- --hostname 0.0.0.0"
     read_only: false

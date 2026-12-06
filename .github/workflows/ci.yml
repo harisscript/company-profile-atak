@@ -1,5 +1,5 @@
 # CI — docs/planning/07-docker-deployment.md §8
-# Tahap deploy (staging/production via SSH) ditambahkan di Fase 4.
+# Deploy staging → production via .github/workflows/deploy.yml (aktif bila vars.DEPLOY_ENABLED=true).
 name: CI
 
 on:
@@ -7,7 +7,7 @@ on:
     branches: [main]
   pull_request:
   # Rebuild harian 00.00 WIB (17.00 UTC): status kegiatan & kampanye (mendatang/arsip, aktif/selesai)
-  # dihitung saat build — dokumen 03 §1. Tahap push image & deploy dari jadwal ini menyusul (poin 5).
+  # dihitung saat build — dokumen 03 §1. Jadwal ini juga men-deploy ulang (job deploy-*).
   schedule:
     - cron: "0 17 * * *"
   workflow_dispatch:
@@ -17,7 +17,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Hanya PR yang dibatalkan saat ada push baru — run di main bisa sedang men-deploy
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
@@ -68,3 +69,29 @@ jobs:
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "1"
+
+  # ---------- Deploy (dokumen 07 §8) ----------
+  # Aktif hanya bila repo variable DEPLOY_ENABLED=true (setelah VPS & environment siap).
+  # Jalan pada push ke main, jadwal harian, dan workflow_dispatch — tidak pada pull request.
+  deploy-staging:
+    needs: [check, image]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: staging
+      smoke: true
+    secrets: inherit
+    permissions:
+      contents: read
+      packages: write
+
+  # Proteksi (reviewer/branch) diatur di Settings → Environments → production.
+  deploy-production:
+    needs: deploy-staging
+    uses: ./.github/workflows/deploy.yml
+    with:
+      environment: production
+    secrets: inherit
+    permissions:
+      contents: read
+      packages: write

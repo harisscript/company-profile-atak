@@ -1,0 +1,30 @@
+# Pembaruan dependensi mingguan (dokumen 05 §3.5) — termasuk digest image Docker yang di-pin.
+version: 2
+updates:
+  - package-ecosystem: docker # FROM node:24-alpine@sha256:… di Dockerfile
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    ignore:
+      # Tetap di Node 24 LTS & Nginx 1.28 — upgrade major/minor diputuskan manual
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
+      - dependency-name: nginx
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+  - package-ecosystem: docker-compose # nginx (compose.yaml) & node (compose.dev.yaml)
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    ignore:
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
+      - dependency-name: nginx
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday }
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    open-pull-requests-limit: 5
+    groups:
+      minor-patch:
+        update-types: [minor, patch]

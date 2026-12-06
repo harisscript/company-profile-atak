@@ -1,8 +1,10 @@
 # Override production: image dari GHCR (tanpa build di server) — docs/planning/07-docker-deployment.md §5.3
+# Jangan jalankan `up` manual dengan tag bergerak; pakai docker/scripts/deploy.sh <image@digest>.
 services:
   app:
     build: !reset null
-    image: ghcr.io/harisscript/company-profile-atak:${IMAGE_TAG:?IMAGE_TAG wajib diisi}
+    # Referensi IMMUTABLE: repo:tag@sha256:digest — ditulis ke .env oleh docker/scripts/deploy.sh
+    image: ${APP_IMAGE:?APP_IMAGE wajib diisi (jalankan docker/scripts/deploy.sh)}
     restart: unless-stopped
     deploy:
       resources:

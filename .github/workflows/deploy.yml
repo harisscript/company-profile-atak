@@ -1,0 +1,149 @@
+# Build → push GHCR → deploy SSH untuk SATU environment — docs/planning/07-docker-deployment.md §8.
+# Dipanggil dari ci.yml (staging lalu production). Tidak dijalankan langsung.
+#
+# Konfigurasi per GitHub Environment (Settings → Environments → staging / production):
+#   Variables : NEXT_PUBLIC_SITE_URL (wajib), NEXT_PUBLIC_ANALYTICS_URL, NEXT_PUBLIC_ANALYTICS_ID,
+#               DEPLOY_PATH (default /opt/attack-web)
+#   Secrets   : DEPLOY_HOST, DEPLOY_USER, DEPLOY_SSH_KEY (private key khusus deploy, ed25519),
+#               DEPLOY_KNOWN_HOSTS (hasil `ssh-keyscan -t ed25519 <host>` yang sudah diverifikasi)
+# Repo variable DEPLOY_ENABLED=true mengaktifkan pipeline ini (lihat ci.yml).
+name: Deploy (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: staging | production
+        required: true
+        type: string
+      smoke:
+        description: Jalankan smoke test & audit privasi Playwright terhadap URL environment
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ inputs.environment }}
+      url: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+    # Deploy berurutan, tidak saling membatalkan (deploy setengah jalan lebih berbahaya)
+    concurrency:
+      group: deploy-${{ inputs.environment }}
+      cancel-in-progress: false
+    env:
+      IMAGE_REPO: ghcr.io/${{ github.repository }}
+      SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/opt/attack-web' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validasi konfigurasi environment
+        run: |
+          test -n "$SITE_URL" || { echo "::error::Variable NEXT_PUBLIC_SITE_URL belum diisi di environment ${{ inputs.environment }}"; exit 1; }
+          echo "TAG=${{ inputs.environment }}-sha-${GITHUB_SHA::12}" >> "$GITHUB_ENV"
+
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # NEXT_PUBLIC_* di-inline saat build → image dibangun per environment (dokumen 07 §1)
+      - name: Build & push image
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE_REPO }}:${{ env.TAG }}
+            ${{ env.IMAGE_REPO }}:${{ inputs.environment }}
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }}
+            NEXT_PUBLIC_ANALYTICS_URL=${{ vars.NEXT_PUBLIC_ANALYTICS_URL }}
+            NEXT_PUBLIC_ANALYTICS_ID=${{ vars.NEXT_PUBLIC_ANALYTICS_ID }}
+          cache-from: type=gha,scope=${{ inputs.environment }}
+          cache-to: type=gha,mode=max,scope=${{ inputs.environment }}
+
+      - name: Referensi immutable (repo:tag@digest)
+        run: echo "IMAGE_REF=${IMAGE_REPO}:${TAG}@${{ steps.build.outputs.digest }}" >> "$GITHUB_ENV"
+
+      - name: Scan image yang akan di-deploy (Trivy)
+        uses: aquasecurity/trivy-action@0.28.0
+        env:
+          TRIVY_USERNAME: ${{ github.actor }}
+          TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          image-ref: ${{ env.IMAGE_REF }}
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+
+      - name: Siapkan SSH (host key diverifikasi, tanpa StrictHostKeyChecking=no)
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          test -n "$SSH_KEY" && test -n "$KNOWN_HOSTS" || { echo "::error::Secret DEPLOY_SSH_KEY / DEPLOY_KNOWN_HOSTS belum diisi"; exit 1; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts && chmod 644 ~/.ssh/known_hosts
+
+      - name: Sinkronkan konfigurasi server (compose, nginx, skrip — tanpa source code & sertifikat)
+        env:
+          TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+        run: |
+          rsync -azR -e "ssh -i ~/.ssh/id_deploy -o BatchMode=yes" \
+            compose.yaml compose.prod.yaml .env.example \
+            docker/nginx/nginx.conf docker/nginx/conf.d docker/scripts \
+            "$TARGET:$DEPLOY_PATH/"
+
+      - name: Deploy (healthcheck + rollback otomatis bila gagal)
+        env:
+          TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+        run: |
+          ssh -i ~/.ssh/id_deploy -o BatchMode=yes "$TARGET" \
+            "$DEPLOY_PATH/docker/scripts/deploy.sh '$IMAGE_REF'"
+
+      - name: Verifikasi header produksi (lewat Cloudflare + Nginx)
+        run: |
+          set -euo pipefail
+          home=$(curl -fsSI --max-time 20 "$SITE_URL/")
+          lapor=$(curl -fsSI --max-time 20 "$SITE_URL/lapor")
+          grep -qi '^content-security-policy:' <<<"$home" || { echo "::error::CSP tidak ada"; exit 1; }
+          grep -qi '^strict-transport-security:' <<<"$home" || { echo "::error::HSTS tidak ada"; exit 1; }
+          ! grep -qi '^x-powered-by:' <<<"$home" || { echo "::error::X-Powered-By bocor"; exit 1; }
+          grep -qi "content-security-policy:.*nonce-" <<<"$lapor" || { echo "::error::/lapor tanpa CSP nonce"; exit 1; }
+          grep -qi 'cache-control:.*no-store' <<<"$lapor" || { echo "::error::/lapor tanpa no-store"; exit 1; }
+          ! grep -qi '^set-cookie:' <<<"$lapor" || { echo "::error::/lapor menyetel cookie"; exit 1; }
+          echo "Header OK"
+
+      - uses: actions/setup-node@v4
+        if: inputs.smoke
+        with:
+          node-version: 24
+          cache: npm
+      - name: Smoke test & audit privasi terhadap environment
+        if: inputs.smoke
+        env:
+          BASE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          CHROME_PATH: /usr/bin/google-chrome
+        run: |
+          npm ci
+          npm run test:e2e
+          npm run test:smoke
+
+      - name: Ringkasan
+        if: always()
+        run: |
+          {
+            echo "### Deploy ${{ inputs.environment }}"
+            echo "- Image: \`${IMAGE_REF:-<build gagal>}\`"
+            echo "- Rollback manual di server: \`$DEPLOY_PATH/docker/scripts/rollback.sh\`"
+          } >> "$GITHUB_STEP_SUMMARY"
