@@ -129,6 +129,15 @@ Pendaftaran Integrity Class & Training, relawan ("Gabung Gerakan"), kemitraan, n
 - **`<Logo>` memakai `<img>` biasa**, bukan `next/image`, karena `next/image` menyisipkan atribut `style` inline yang diblokir CSP ketat di `/lapor`.
 - **Repository layer dipecah**: `load.ts` (murni, dipakai skrip `validate:content`) dan `store.ts`/`index.ts` (`server-only`, dipakai halaman).
 
+### ADR-011 — SRI (Subresource Integrity) belum diaktifkan *(baru, evaluasi Desember 2026)*
+- **Konteks:** halaman umum (SSG) memakai CSP statis dengan `script-src 'self' 'unsafe-inline'`; `/lapor` memakai CSP nonce (`src/proxy.ts`). Diuji apakah `experimental.sri` Next 16.5 memungkinkan menghapus `'unsafe-inline'` tanpa kehilangan SSG.
+- **Hasil uji (build produksi, Chrome):** SRI menambahkan atribut `integrity` hanya pada file JS eksternal (Home: 6 dari 39 tag `<script>`). 27 skrip **inline** bawaan Next (payload RSC & bootstrap hydration) tetap diblokir bila `'unsafe-inline'` dihapus — 17–26 pelanggaran CSP per halaman dan halaman tidak interaktif. `/lapor` tetap normal (nonce).
+- **Keputusan:** SRI **tidak** diaktifkan sekarang. Alasan: (1) tidak menghapus kebutuhan `'unsafe-inline'`, sehingga manfaat CSP-nya kecil; (2) fitur masih eksperimental; (3) berisiko memutus situs bila CDN (Cloudflare Auto Minify/Rocket Loader) mengubah file JS — hash tidak cocok → skrip ditolak.
+- **Mitigasi yang tetap berlaku:** halaman umum tanpa input pengguna & tanpa skrip pihak ketiga selain Umami self-hosted; `/lapor` tetap CSP nonce + `strict-dynamic`; HSTS, `frame-ancestors 'none'`, `object-src 'none'`.
+- **Evaluasi ulang bila:** upgrade ke major Next berikutnya (Cache Components wajib — lihat ADR-010), atau Next menyediakan hash otomatis untuk skrip inline. Alternatif manual (menghitung hash skrip inline per halaman pasca-build & menyuntikkannya ke header Nginx) dinilai terlalu rapuh untuk fase 1.
+
+---
+
 ## 6. Glosarium
 
 | Istilah | Arti |

@@ -24,10 +24,10 @@
   --color-red-700: #b80e16;
   --color-gold-600: #d69e00;
 
-  --color-neutral-50: #f5f7fa;
+  --color-neutral-50: #f8f9fb; /* a11y: merah resmi di atasnya 4.56:1 */
   --color-neutral-200: #e1e6ee;
   --color-neutral-300: #a7b3c6;
-  --color-neutral-500: #6b7a90;
+  --color-neutral-500: #5c6a80; /* a11y: 5.1:1 di neutral-50, 5.5:1 di putih */
   --color-neutral-800: #1c2433;
 
   /* --- Status (UI saja, dibedakan dari merah brand) --- */

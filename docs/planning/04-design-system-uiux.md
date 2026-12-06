@@ -22,9 +22,9 @@
 | `--color-navy-700` | `#14213A` | Border/surface sekunder di area gelap |
 | `--color-red-700` | `#B80E16` | Hover/active tombol merah; teks merah kecil di latar putih bila butuh kontras lebih |
 | `--color-gold-600` | `#D69E00` | Hover elemen emas |
-| `--neutral-50` | `#F5F7FA` | Latar section terang selang-seling (deck memakai abu sangat muda) |
+| `--neutral-50` | `#F8F9FB` | Latar section terang selang-seling (deck memakai abu sangat muda). *Des 2026: dari `#F5F7FA` agar teks merah resmi di atasnya lulus AA (4.56:1)* |
 | `--neutral-200` | `#E1E6EE` | Border di area terang |
-| `--neutral-500` | `#6B7A90` | Teks sekunder di area terang |
+| `--neutral-500` | `#5C6A80` | Teks sekunder di area terang (5.5:1 di putih, 5.1:1 di `neutral-50`). *Des 2026: dari `#6B7A90` (gagal AA, hasil audit axe)* |
 | `--neutral-300` | `#A7B3C6` | Teks sekunder di area gelap |
 
 Status (UI saja): success `#15803D` · warning `#B45309` · info `#1D4ED8` · error `#B91C1C` (dibedakan dari merah brand).
@@ -37,6 +37,7 @@ Status (UI saja): success `#15803D` · warning `#B45309` · info `#1D4ED8` · er
 | Navy di Emas | **10.0:1** | Teks tombol/badge emas |
 | Putih di Merah `#E3121B` | **4.81:1** | Teks tombol (AA ✓) — gunakan bobot ≥ 600 |
 | Merah di Putih | **4.81:1** | Teks merah di latar terang (AA ✓) |
+| Merah di `neutral-50` | **4.56:1** | Teks merah di section abu (AA ✓); di latar bersemu merah (`red/5`) pakai `red-700` |
 | Merah di Navy | **3.83:1** | ⚠️ Hanya teks besar (≥ 24px / 19px bold) & ikon — mis. kata "DIRI KITA" di hero |
 | Emas di Putih | **1.84:1** | ❌ **Dilarang untuk teks** — emas di area terang hanya untuk garis/ikon dekoratif besar |
 | Putih di Merah-700 `#B80E16` | 6.75:1 | Hover state |

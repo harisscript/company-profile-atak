@@ -21,7 +21,7 @@ export function ProgramCard({ program: p }: { program: Program }) {
         <span
           className={cn(
             "rounded-full px-2.5 py-0.5 text-xs font-semibold",
-            hl ? "bg-white/20" : "bg-white/10 text-gold",
+            hl ? "bg-navy text-white" : "bg-white/10 text-gold",
           )}
         >
           {PROGRAM_STATUS_LABEL[p.programStatus]}
@@ -30,8 +30,8 @@ export function ProgramCard({ program: p }: { program: Program }) {
       <Icon name={p.icon} className={cn("size-8", hl ? "text-white" : "text-gold")} />
       <h3 className="text-2xl font-extrabold">{p.title}</h3>
       {p.subtitle && <p className="-mt-2 font-semibold">{p.subtitle}</p>}
-      <p className={cn("flex-1 text-sm", hl ? "text-white/90" : "text-neutral-300")}>{p.tagline}</p>
-      <p className={cn("text-xs uppercase", hl ? "text-white/80" : "text-neutral-300")}>
+      <p className={cn("flex-1 text-sm", hl ? "text-white" : "text-neutral-300")}>{p.tagline}</p>
+      <p className={cn("text-xs uppercase", hl ? "text-white" : "text-neutral-300")}>
         {STRATEGIC_ROLE_LABEL[p.strategicRole]}
       </p>
       <span className="inline-flex items-center gap-1 text-sm font-semibold">

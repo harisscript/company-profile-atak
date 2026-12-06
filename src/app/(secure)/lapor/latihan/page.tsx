@@ -34,7 +34,11 @@ export default function LatihanPage() {
           Semua isian diproses <strong>hanya di perangkat Anda</strong> — tidak dikirim dan tidak
           disimpan oleh ATTACK. Isian hilang saat halaman ditutup. Setelah selesai, salin teksnya
           dan kirimkan sendiri melalui{" "}
-          <Link href="/lapor#kanal" prefetch={false} className="font-semibold text-red underline">
+          <Link
+            href="/lapor#kanal"
+            prefetch={false}
+            className="font-semibold text-red-700 underline"
+          >
             kanal resmi
           </Link>
           . Jangan menuliskan identitas Anda bila ingin tetap anonim.

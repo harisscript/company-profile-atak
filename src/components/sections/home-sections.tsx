@@ -171,9 +171,7 @@ export function ProofPrograms({ programs }: { programs: Program[] }) {
               </span>
               <h3 className="text-2xl font-extrabold">{p.title}</h3>
               {p.subtitle && <p className="-mt-2 font-semibold">{p.subtitle}</p>}
-              <p
-                className={cn("flex-1 text-sm", p.highlight ? "text-white/90" : "text-neutral-300")}
-              >
+              <p className={cn("flex-1 text-sm", p.highlight ? "text-white" : "text-neutral-300")}>
                 {p.tagline}
               </p>
               <span className="inline-flex items-center gap-1 text-sm font-semibold">

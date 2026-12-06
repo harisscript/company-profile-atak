@@ -14,7 +14,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check": "npm run lint && npm run typecheck && npm run validate:content && npm run test",
-    "test:e2e": "node tests/e2e/privacy-audit.mjs"
+    "test:e2e": "node tests/e2e/privacy-audit.mjs",
+    "test:smoke": "node tests/e2e/smoke-a11y.mjs",
+    "test:lighthouse": "node tests/e2e/lighthouse.mjs"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -37,6 +39,7 @@
     "@types/node": "^24.19.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "axe-core": "4.14.1",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
     "playwright-core": "^1.65.2",

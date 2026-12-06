@@ -86,7 +86,11 @@ export function ReportDraftBuilder() {
 
       <div className="space-y-3">
         <p className="font-bold">Pratinjau draf</p>
-        <pre className="max-h-80 overflow-auto rounded-lg bg-navy p-4 font-mono text-sm whitespace-pre-wrap text-white">
+        <pre
+          tabIndex={0}
+          aria-label="Pratinjau draf laporan"
+          className="max-h-80 overflow-auto rounded-lg bg-navy p-4 font-mono text-sm whitespace-pre-wrap text-white"
+        >
           {draft}
         </pre>
         <div className="flex flex-wrap gap-3">

@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Rebuild harian 00.00 WIB (17.00 UTC): status kegiatan & kampanye (mendatang/arsip, aktif/selesai)
+  # dihitung saat build — dokumen 03 §1. Tahap push image & deploy dari jadwal ini menyusul (poin 5).
+  schedule:
+    - cron: "0 17 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -29,11 +34,13 @@ jobs:
       - run: npm run validate:content
       - run: npm test
       - run: npm run build
-      - name: Audit privasi /lapor & Cek Integritas (e2e, Chrome bawaan runner)
+      - name: E2E — audit privasi, smoke semua route + aksesibilitas (axe, keyboard), Lighthouse
         run: |
           PORT=3123 npm start &
           for i in $(seq 1 60); do curl -sf http://localhost:3123/api/health && break; sleep 1; done
           npm run test:e2e
+          npm run test:smoke
+          npm run test:lighthouse
         env:
           BASE_URL: http://localhost:3123
           CHROME_PATH: /usr/bin/google-chrome

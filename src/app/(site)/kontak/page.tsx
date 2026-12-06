@@ -41,7 +41,7 @@ export default async function KontakPage() {
           <AlertTitle className="font-bold">Ingin melaporkan dugaan korupsi?</AlertTitle>
           <AlertDescription className="text-neutral-800">
             ATTACK tidak menerima laporan kasus. Gunakan panduan{" "}
-            <Link href="/lapor" prefetch={false} className="font-semibold text-red underline">
+            <Link href="/lapor" prefetch={false} className="font-semibold text-red-700 underline">
               Lapor Penyalahgunaan
             </Link>{" "}
             untuk melapor dengan aman ke kanal resmi yang berwenang.
