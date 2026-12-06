@@ -6,6 +6,7 @@ import { Icon } from "@/components/brand/icon";
 import { reflect, type Answer } from "@/lib/checklist-summary";
 import { cn } from "@/lib/utils";
 import type { ChecklistCriterion, ChecklistIndicator } from "@/types";
+import { ANALYTICS_EVENT, trackEvent } from "@/lib/analytics";
 
 const OPTIONS: { value: Answer; label: string }[] = [
   { value: "ya", label: "Ya" },
@@ -19,12 +20,6 @@ const TONE_CLASS = {
   kurang_informasi: "border-warning/40 bg-warning/5",
   belum_dijawab: "border-neutral-200 bg-neutral-50",
 } as const;
-
-declare global {
-  interface Window {
-    umami?: { track: (event: string) => void };
-  }
-}
 
 /**
  * Checklist KALEIDOSKOP (dokumen 03 §7). Jawaban hanya di memori browser:
@@ -47,7 +42,7 @@ export function IntegrityChecklist({
     const next = { ...answers, [id]: value };
     setAnswers(next);
     if (!tracked && Object.keys(next).length === criteria.length) {
-      window.umami?.track("checklist_completed");
+      trackEvent(ANALYTICS_EVENT.checklistCompleted); // tanpa properti — jawaban tidak dikirim
       setTracked(true);
     }
   };

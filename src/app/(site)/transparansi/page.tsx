@@ -10,6 +10,7 @@ import { formatDate, formatIDR } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import type { GovernanceCommitment } from "@/types";
+import { downloadAttrs } from "@/lib/analytics";
 
 export const metadata: Metadata = buildMetadata({
   title: "Transparansi",
@@ -124,6 +125,7 @@ export default async function TransparansiPage() {
                   <a
                     href={p.file.url}
                     download
+                    {...downloadAttrs(p.file.url, "kebijakan")}
                     className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-red"
                   >
                     <Download aria-hidden="true" className="size-4" /> Unduh
@@ -185,7 +187,12 @@ export default async function TransparansiPage() {
                       {formatIDR(r.summary.totalExpenseIDR)}
                     </td>
                     <td className="px-4 py-3">
-                      <a href={r.file.url} download className="font-semibold text-red">
+                      <a
+                        href={r.file.url}
+                        download
+                        className="font-semibold text-red"
+                        {...downloadAttrs(r.file.url, "laporan-keuangan")}
+                      >
                         Unduh
                       </a>
                     </td>

@@ -145,6 +145,7 @@ upgrade-insecure-requests;
   - Setiap `ExternalForm.privacyNote` ditampilkan di samping tombol.
 - Data pribadi pengurus, narasumber, dan tokoh yang diprofilkan hanya dipublikasi dengan consent tercatat; **afiliasi instansi ASN** hanya bila disetujui.
 - Analytics: **Umami self-hosted, cookieless**, tanpa IP tersimpan — mengukur indikator Brand Strategy: _traffic website_ (Visibility), klik CTA form (Engagement), **jumlah pengguna checklist** (Program Adoption, event `checklist_completed` **tanpa jawaban**), unduhan materi kampanye & data. Script hanya di layout `(site)`; tidak ada Google Analytics, Meta Pixel, tag manager.
+  - _Implementasi:_ `src/lib/analytics.ts`. Event: `form_cta_click` (properti `form` = id form), `file_download` (`file` = path materi, `kind` = jenis), `checklist_completed` (tanpa properti). Klik dilacak lewat atribut `data-umami-event` (tanpa JS tambahan). Properti hanya identitas materi — tidak pernah isian/jawaban pengguna.
 - **Cek Integritas Pemimpin**: jawaban checklist hanya di memori browser — tidak disimpan, tidak dikirim, tidak ada field nama tokoh.
 - **Video profil** di-host sendiri (`/videos/`) agar tidak memuat player/tracker YouTube.
 

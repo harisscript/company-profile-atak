@@ -11,6 +11,7 @@ import { getContentList, getFaq, getMediaKit, getPeopleByIds } from "@/lib/conte
 import { formatFileSize } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
+import { downloadAttrs } from "@/lib/analytics";
 
 export const metadata: Metadata = buildMetadata({
   title: "Media & Publikasi",
@@ -160,6 +161,7 @@ export default async function MediaPage() {
                     <a
                       href={l.png.url}
                       download={l.png.fileName}
+                      {...downloadAttrs(l.png.url, "logo")}
                       className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-red hover:underline"
                     >
                       <Download aria-hidden="true" className="size-4" />
@@ -186,6 +188,7 @@ export default async function MediaPage() {
           <a
             href={kit.profileVideo.src}
             download
+            {...downloadAttrs(kit.profileVideo.src, "video")}
             className="mt-4 inline-flex items-center gap-2 font-semibold text-red hover:underline"
           >
             <Download aria-hidden="true" className="size-4" />
@@ -206,6 +209,7 @@ export default async function MediaPage() {
                   <a
                     href={d.file!.url}
                     download
+                    {...downloadAttrs(d.file!.url, "media-kit")}
                     className="inline-flex items-center gap-2 font-semibold text-red hover:underline"
                   >
                     <Download aria-hidden="true" className="size-4" />

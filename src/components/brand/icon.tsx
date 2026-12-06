@@ -47,6 +47,9 @@ const ICONS: Record<string, LucideIcon> = {
   users: Users,
 };
 
+/** Nama ikon yang tersedia untuk data (featureCards, program) — ditampilkan di /_styleguide */
+export const ICON_NAMES = Object.keys(ICONS);
+
 export function Icon({ name, className }: { name: string; className?: string }) {
   const Cmp = ICONS[name] ?? Shield;
   return <Cmp aria-hidden="true" strokeWidth={1.75} className={className} />;

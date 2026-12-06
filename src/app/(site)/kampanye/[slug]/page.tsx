@@ -12,6 +12,7 @@ import { formatDate, formatFileSize } from "@/lib/format";
 import { CAMPAIGN_ASSET_LABEL } from "@/lib/labels";
 import { todayISO } from "@/lib/events";
 import { buildMetadata } from "@/lib/seo";
+import { downloadAttrs } from "@/lib/analytics";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -117,6 +118,7 @@ export default async function KampanyeDetailPage({ params }: Props) {
                   <a
                     href={a.file.url}
                     download
+                    {...downloadAttrs(a.file.url, "kampanye")}
                     className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-navy hover:text-red"
                   >
                     <Download aria-hidden="true" className="size-4" />{" "}

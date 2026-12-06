@@ -8,6 +8,7 @@ import { getLegalDocuments } from "@/lib/content";
 import { formatDate, formatFileSize } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo";
 import type { LegalDocument } from "@/types";
+import { downloadAttrs } from "@/lib/analytics";
 
 export const metadata: Metadata = buildMetadata({
   title: "Legalitas",
@@ -33,6 +34,7 @@ function DocAction({ doc }: { doc: LegalDocument }) {
         <a
           href={doc.file.url}
           download
+          {...downloadAttrs(doc.file.url, "legalitas")}
           className="inline-flex items-center gap-1 font-semibold text-red hover:underline"
         >
           <Download aria-hidden="true" className="size-4" />

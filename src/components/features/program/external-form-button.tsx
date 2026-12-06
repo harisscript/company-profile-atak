@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { getForm } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import type { ExternalFormId } from "@/types";
+import { ANALYTICS_EVENT, trackAttrs } from "@/lib/analytics";
 
 const PROVIDER_LABEL = {
   tally: "Tally",
@@ -60,7 +61,12 @@ export async function CtaButton({
   return (
     <div className="space-y-1.5">
       <Button asChild variant={variant} size="cta" className={className}>
-        <a href={form.url} target="_blank" rel="noopener noreferrer">
+        <a
+          href={form.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          {...trackAttrs(ANALYTICS_EVENT.formCtaClick, { form: formId })}
+        >
           {label}
           <ArrowUpRight aria-hidden="true" />
           <span className="sr-only">
