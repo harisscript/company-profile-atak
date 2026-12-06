@@ -75,7 +75,7 @@ jobs:
         run: echo "IMAGE_REF=${IMAGE_REPO}:${TAG}@${{ steps.build.outputs.digest }}" >> "$GITHUB_ENV"
 
       - name: Scan image yang akan di-deploy (Trivy)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0 (pin SHA: tag lama dihapus pasca insiden supply chain Mar 2026)
         env:
           TRIVY_USERNAME: ${{ github.actor }}
           TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
