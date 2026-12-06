@@ -22,7 +22,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const e = await getEventBySlug((await params).slug);
   if (!e) return {};
-  return buildMetadata({ title: e.title, description: e.summary, path: `/kegiatan/${e.slug}` });
+  return buildMetadata({
+    ownOgImage: true,
+    title: e.title,
+    description: e.summary,
+    path: `/kegiatan/${e.slug}`,
+  });
 }
 
 const dtFmt = new Intl.DateTimeFormat("id-ID", {

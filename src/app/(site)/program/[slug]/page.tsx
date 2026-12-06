@@ -6,10 +6,12 @@ import { Icon } from "@/components/brand/icon";
 import { EventCard } from "@/components/features/kegiatan/event-card";
 import { CtaButton } from "@/components/features/program/external-form-button";
 import { EmptyState } from "@/components/shared/empty-state";
+import { JsonLd } from "@/components/shared/json-ld";
 import { PageHeader } from "@/components/shared/page-header";
 import { Eyebrow, Section } from "@/components/shared/section";
 import { SourceNote } from "@/components/shared/source-note";
 import { getEvents, getProgramBySlug, getPrograms } from "@/lib/content";
+import { courseJsonLd, programCreativeWorkJsonLd } from "@/lib/jsonld";
 import { AUDIENCE_LABEL, PROGRAM_STATUS_LABEL, STRATEGIC_ROLE_LABEL } from "@/lib/labels";
 import { buildMetadata } from "@/lib/seo";
 import { programSlug } from "@/lib/schemas";
@@ -32,6 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await load(params);
   if (!p) return {};
   return buildMetadata({
+    ownOgImage: true,
     title: p.seo?.metaTitle ?? p.title,
     description: p.seo?.metaDescription ?? p.tagline,
     path: `/program/${p.slug}`,
@@ -229,6 +232,11 @@ export default async function ProgramDetailPage({ params }: Props) {
           ))}
         </ul>
       </Section>
+      <JsonLd
+        data={
+          p.slug === "integrity-class" ? courseJsonLd(p, upcoming) : programCreativeWorkJsonLd(p)
+        }
+      />
     </>
   );
 }

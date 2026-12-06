@@ -6,37 +6,67 @@ const DEFAULT_TITLE = "ATTACK — Integritas bukan jargon, tetapi standar kepemi
 const DEFAULT_DESCRIPTION =
   "ATTACK (Aksi Talenta Anti Korupsi) adalah gerakan edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi.";
 
+/** OG image default (src/app/og.png/route.tsx) — ukuran sama dengan OG_SIZE di src/lib/og.tsx */
+const DEFAULT_OG_IMAGE = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "ATTACK — Integritas bukan jargon, tetapi standar kepemimpinan publik",
+};
+
 /** Metadata dasar untuk root layout */
 export const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: DEFAULT_TITLE, template: `%s | ${SITE_NAME}` },
   description: DEFAULT_DESCRIPTION,
   applicationName: SITE_NAME,
-  openGraph: { type: "website", locale: "id_ID", siteName: SITE_NAME, url: "/" },
-  twitter: { card: "summary_large_image" },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: SITE_NAME,
+    url: "/",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: { card: "summary_large_image", images: [DEFAULT_OG_IMAGE] },
   formatDetection: { telephone: false, email: false, address: false },
   alternates: { canonical: "/" },
 };
 
-/** Metadata konsisten per halaman (dokumen 05 §4.1) */
+/**
+ * Metadata konsisten per halaman (dokumen 05 §4.1).
+ * `openGraph` halaman menimpa seluruh `openGraph` layout, jadi OG image default dipasang ulang
+ * di sini. Halaman yang punya file `opengraph-image.tsx` sendiri WAJIB memberi
+ * `ownOgImage: true` — gambar eksplisit akan menimpa file tersebut.
+ */
 export function buildMetadata({
   title,
   description,
   path,
   noIndex,
   type = "website",
+  ownOgImage = false,
 }: {
   title: string;
   description?: string;
   path: string;
   noIndex?: boolean;
   type?: "website" | "article";
+  ownOgImage?: boolean;
 }): Metadata {
+  const desc = description ?? DEFAULT_DESCRIPTION;
+  const images = ownOgImage ? undefined : [DEFAULT_OG_IMAGE];
   return {
     title,
-    description: description ?? DEFAULT_DESCRIPTION,
+    description: desc,
     alternates: { canonical: path },
-    openGraph: { title, description: description ?? DEFAULT_DESCRIPTION, url: path, type },
+    openGraph: { title, description: desc, url: path, type, ...(images && { images }) },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: desc,
+      ...(images && { images }),
+    },
     robots: noIndex ? { index: false, follow: false } : undefined,
   };
 }

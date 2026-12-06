@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await getContentBySlug("data_insight", (await params).slug);
   if (!c) return {};
   return buildMetadata({
+    ownOgImage: true,
     title: c.seo?.metaTitle ?? c.title,
     description: c.seo?.metaDescription ?? c.abstract,
     path: `/data-insight/${c.slug}`,

@@ -53,6 +53,8 @@ export const videoAsset = z.object({
   poster: mediaAsset,
   captionsVtt: assetPath.optional(),
   durationSec: z.number().positive(),
+  /** Tanggal video pertama kali dipublikasikan — wajib untuk JSON-LD VideoObject */
+  uploadDate: isoDate,
 });
 
 /** Markdown (fase 1) — dikonversi ke Portable Text / Lexical saat migrasi CMS */

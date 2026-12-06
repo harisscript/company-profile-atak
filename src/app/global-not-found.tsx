@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
 import { fontVariables } from "@/lib/fonts";
+import { SITE_URL } from "@/lib/site";
 
 /** 404 untuk URL yang tidak cocok dengan route mana pun (diperlukan karena ada 2 root layout). */
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Halaman tidak ditemukan | ATTACK",
   robots: { index: false },
 };

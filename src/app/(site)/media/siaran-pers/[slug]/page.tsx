@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await getContentBySlug("siaran_pers", (await params).slug);
   if (!c) return {};
   return buildMetadata({
+    ownOgImage: true,
     title: c.title,
     description: c.abstract,
     path: `/media/siaran-pers/${c.slug}`,

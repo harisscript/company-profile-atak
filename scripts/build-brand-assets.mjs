@@ -76,13 +76,25 @@ for (const w of [768, 1536]) {
 }
 manifest.kv = { width: kvMeta.width, height: kvMeta.height };
 
-// Favicon & app icon: logogram (versi latar gelap) di kotak navy
+// Key visual versi PNG untuk OG image (next/og tidak mendukung WebP)
+mkdirSync(path.resolve("src/assets/og"), { recursive: true });
+await sharp(kvBuf)
+  .resize({ width: 720 })
+  .png({ compressionLevel: 9 })
+  .toFile(path.resolve("src/assets/og/kv-arrow.png"));
+
+// Favicon, app icon & ikon Web App Manifest: logogram (versi latar gelap) di kotak navy.
+// Ikon "maskable" memberi ruang aman 80% (logo ±56%) agar tidak terpotong mask Android.
+mkdirSync(path.resolve("public/icons"), { recursive: true });
 const symbol = await trimmed("Logo gram ATTACK gelap .png");
-for (const [file, size] of [
+for (const [file, size, ratio = 0.74] of [
   ["src/app/icon.png", 512],
   ["src/app/apple-icon.png", 180],
+  ["public/icons/icon-192.png", 192],
+  ["public/icons/icon-512.png", 512],
+  ["public/icons/icon-maskable-512.png", 512, 0.56],
 ]) {
-  const inner = Math.round(size * 0.74);
+  const inner = Math.round(size * ratio);
   const logo = await sharp(symbol)
     .resize({ width: inner, height: inner, fit: "inside" })
     .toBuffer();

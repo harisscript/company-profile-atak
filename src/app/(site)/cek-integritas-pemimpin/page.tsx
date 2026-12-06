@@ -9,6 +9,7 @@ import { getChecklist, getFaq } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
+  ownOgImage: true,
   title: "Cek Integritas Pemimpin",
   description:
     "KALEIDOSKOP: checklist mandiri untuk membaca rekam jejak, janji, perilaku, dan komitmen pemimpin berdasarkan informasi publik.",
