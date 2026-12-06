@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { RisingArrow } from "@/components/brand/rising-arrow";
+import { KvArrow } from "@/components/brand/kv-arrow";
 import { Button } from "@/components/ui/button";
 import { getOrganization } from "@/lib/content";
 
@@ -12,9 +12,9 @@ export async function JoinCtaBand() {
       aria-labelledby="cta-gabung"
       className="tone-navy relative overflow-hidden bg-navy text-white"
     >
-      <RisingArrow
+      <KvArrow
         animate={false}
-        className="absolute -right-24 -bottom-24 size-[28rem] opacity-40"
+        className="absolute -right-16 -bottom-20 h-auto w-[26rem] opacity-50"
       />
       <div className="relative mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 py-16 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
         <div className="max-w-2xl space-y-3">

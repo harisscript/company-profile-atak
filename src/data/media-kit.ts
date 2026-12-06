@@ -3,8 +3,9 @@ import type { MediaKit } from "@/types";
 /**
  * Media kit — docs/planning/03-sitemap-spesifikasi-halaman.md §9.
  * Boilerplate DISUSUN dari kalimat resmi (pernyataan identitas, positioning, purpose) —
- * KONFIRMASI ke Tim Komunikasi sebelum R1. File logo & dokumen menunggu aset resmi
- * (logo di public/brand saat ini placeholder → sengaja belum ditawarkan untuk diunduh).
+ * KONFIRMASI ke Tim Komunikasi sebelum R1.
+ * `logos` sengaja kosong di sini: daftar file logo resmi dibangun otomatis oleh getMediaKit()
+ * dari src/lib/brand-assets.generated.ts (hasil scripts/build-brand-assets.mjs).
  */
 export const mediaKit: MediaKit = {
   boilerplate:

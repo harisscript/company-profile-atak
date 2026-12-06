@@ -109,7 +109,7 @@ Sistem 3 level dari Brand Identity: **Headline** (judul utama & pernyataan kunci
 | Elemen | Makna | Implementasi web |
 |---|---|---|
 | **Garis diagonal** | Gerak, kecepatan, perubahan | SVG `<DiagonalStripes>` merah-emas di hero & band; `clip-path` diagonal pada pemisah section |
-| **Panah ke atas** | Progres, aspirasi, perbaikan | SVG `<RisingArrow>` (merah + emas) di hero, OG image, empty state |
+| **Panah ke atas** | Progres, aspirasi, perbaikan | `<KvArrow>` — file resmi `VEKTOR KV` (WebP) di hero & band CTA |
 | **Shield outline** | Perlindungan, integritas | Ikon & watermark tipis (opacity 5%) di latar navy |
 | **Warning sign / tanda seru** | Urgensi, perhatian terhadap isu | Ikon di "Mengapa sekarang", kartu dampak korupsi, alert — **hemat**, bukan dekorasi |
 | **Data point dots** | Data, fakta, insight | Pola titik (merah/emas/abu) di sudut section via CSS `radial-gradient`; motif di Data & Insight |
@@ -142,7 +142,7 @@ Level 1  Primitives (shadcn)  Button · Badge · Card · Input · Textarea · Se
    │                          Tabs · ToggleGroup · Accordion · Dialog · Sheet · Tooltip · Alert · Progress
    │                          Table · Breadcrumb · Pagination · Separator · Skeleton · NavigationMenu
    │
-Level 2  Brand & shared       Logo · DiagonalStripes · RisingArrow · DotPattern · IconCircle · Eyebrow
+Level 2  Brand & shared       Logo · KvArrow · DotPattern · IconCircle · Eyebrow
    │                          Section(tone) · PageHeader · Prose · Quote · SourceNote · ExternalLink · JsonLd
    │
 Level 3  Feature components   FeatureCard · ProgramCard · PersonCard · LegalDocumentTable · ExternalFormButton

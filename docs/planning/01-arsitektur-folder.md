@@ -33,14 +33,10 @@ company-profile-atak/
 │   ├── planning/                    # Blueprint ini
 │   └── referensi/                   # NIB, Standar Materi, Branding Framework, Brand Strategy, Brand Identity
 ├── public/
-│   ├── brand/                       # FILE RESMI dari Brand Guardian — tidak diedit
-│   │   ├── logo-horizontal-full-color.svg   # di latar navy
-│   │   ├── logo-horizontal-white.svg        # di latar gelap
-│   │   ├── logo-horizontal-dark.svg         # di latar terang
-│   │   ├── logo-stacked-*.svg
-│   │   ├── logo-symbol-*.svg                # favicon / app icon
-│   │   ├── logo-mono-black.svg / logo-mono-white.svg
-│   │   └── graphics/                        # panah, garis diagonal, siluet kota, pola titik (SVG)
+│   ├── brand/                       # DIHASILKAN dari aset resmi oleh scripts/build-brand-assets.mjs
+│   │   ├── logo-{horizontal,stacked,symbol}-on-{dark,light}[@2x].png   # logo web (warna)
+│   │   ├── kv-arrow-{768,1536}.webp                                     # key visual panah resmi
+│   │   └── download/                                                    # PNG 2000px warna & monokrom (media kit)
 │   ├── images/
 │   │   ├── og/  people/  programs/  events/  campaigns/  content/  partners/  misc/
 │   ├── videos/
@@ -58,7 +54,7 @@ company-profile-atak/
 │   ├── app/
 │   │   ├── api/health/route.ts      # Healthcheck Docker
 │   │   ├── globals.css                      # (tidak ada app/layout.tsx — 2 root layout di route group)
-│   │   ├── sitemap.ts · robots.ts · manifest.ts · icon.svg · apple-icon.png · opengraph-image.tsx
+│   │   ├── sitemap.ts · robots.ts · manifest.ts · icon.png · apple-icon.png (dihasilkan skrip brand) · opengraph-image.tsx
 │   │   │
 │   │   ├── global-not-found.tsx             # 404 global (wajib karena ada 2 root layout — ADR-010)
 │   │   ├── (site)/
@@ -94,7 +90,7 @@ company-profile-atak/
 │   │
 │   ├── components/
 │   │   ├── ui/                      # GENERATED shadcn
-│   │   ├── brand/                   # Logo, DiagonalStripes, RisingArrow, DotPattern, ShieldWatermark, IconCircle, Eyebrow
+│   │   ├── brand/                   # Logo, KvArrow (key visual resmi), DotPattern, ShieldWatermark, IconCircle, Eyebrow
 │   │   ├── layout/                  # site-header, mobile-nav, site-footer, skip-link, join-cta-band, quick-exit-button
 │   │   ├── sections/                # hero, feature-card-grid, impact-stats-bar, core-message-band, why-now,
 │   │   │                            # proof-programs, approach, active-campaign, upcoming-events, latest-content, partner-logos

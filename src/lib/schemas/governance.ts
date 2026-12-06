@@ -136,7 +136,8 @@ export const mediaKitSchema = z.object({
       label: z.string(),
       variant: z.enum(["full-color", "white", "dark", "mono-black", "mono-white"]),
       lockup: z.enum(["horizontal", "stacked", "symbol"]),
-      svg: fileAsset,
+      /** SVG resmi belum tersedia (ATTACK mengirim PNG) */
+      svg: fileAsset.optional(),
       png: fileAsset,
       preview: mediaAsset,
     }),

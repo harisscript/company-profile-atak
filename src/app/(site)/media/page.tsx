@@ -9,6 +9,7 @@ import { Eyebrow, Section } from "@/components/shared/section";
 import { getContentList, getFaq, getMediaKit, getPeopleByIds } from "@/lib/content";
 import { formatFileSize } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = buildMetadata({
   title: "Media & Publikasi",
@@ -106,7 +107,10 @@ export default async function MediaPage() {
           <ul className="grid grid-cols-2 gap-4">
             {kit.colorPalette.map((c) => (
               <li key={c.hex} className="overflow-hidden rounded-lg border border-white/10">
-                <div className="h-20 ring-1 ring-white/20 ring-inset" style={{ backgroundColor: c.hex }} />
+                <div
+                  className="h-20 ring-1 ring-white/20 ring-inset"
+                  style={{ backgroundColor: c.hex }}
+                />
                 <div className="space-y-0.5 bg-navy-800 p-3 text-sm">
                   <p className="font-bold">{c.name}</p>
                   <p className="font-mono text-xs text-gold">{c.hex}</p>
@@ -119,6 +123,54 @@ export default async function MediaPage() {
           </ul>
         </div>
       </Section>
+
+      {kit.logos.length > 0 && (
+        <Section tone="muted" aria-labelledby="unduh-logo">
+          <h2 id="unduh-logo" className="mb-2 text-2xl font-extrabold">
+            Unduh logo resmi
+          </h2>
+          <p className="mb-8 text-neutral-800">
+            PNG transparan resolusi tinggi. Pilih versi sesuai warna latar.
+          </p>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {kit.logos.map((l) => {
+              const onDark = l.variant === "white" || l.variant === "mono-white";
+              return (
+                <li
+                  key={l.png.url}
+                  className="overflow-hidden rounded-lg border border-neutral-200 bg-white"
+                >
+                  <div
+                    className={cn(
+                      "flex h-32 items-center justify-center p-6",
+                      onDark ? "bg-navy" : "bg-white",
+                    )}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element -- pratinjau logo resmi */}
+                    <img
+                      src={l.preview.src}
+                      alt={l.preview.alt}
+                      loading="lazy"
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </div>
+                  <div className="border-t border-neutral-200 p-4">
+                    <p className="text-sm font-semibold">{l.label}</p>
+                    <a
+                      href={l.png.url}
+                      download={l.png.fileName}
+                      className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-red hover:underline"
+                    >
+                      <Download aria-hidden="true" className="size-4" />
+                      PNG · {formatFileSize(l.png.sizeBytes)}
+                    </a>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </Section>
+      )}
 
       <Section tone="light" aria-labelledby="unduhan">
         <h2 id="unduhan" className="mb-6 text-2xl font-extrabold">

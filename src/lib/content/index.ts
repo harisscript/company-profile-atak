@@ -8,11 +8,13 @@ import type {
   ContentSummary,
   ExternalFormId,
   FaqGroup,
+  MediaKit,
   NavItem,
   Paginated,
   ProgramSlug,
 } from "@/types";
 import type { ExplorerDoc } from "@/lib/content-query";
+import { BRAND_ASSETS } from "@/lib/brand-assets.generated";
 import { isEventPast, todayISO } from "@/lib/events";
 import { getStore } from "./store";
 
@@ -236,4 +238,46 @@ export const getCampaignSlugs = cache(async () =>
   published(getStore().campaigns).map((c) => c.slug),
 );
 
-export const getMediaKit = cache(async () => getStore().mediaKit);
+const LOGO_LABEL: Record<string, string> = {
+  horizontal: "Horizontal (utama)",
+  stacked: "Vertikal / stacked",
+  symbol: "Logogram",
+};
+const TONE_LABEL: Record<string, { label: string; variant: MediaKit["logos"][number]["variant"] }> =
+  {
+    "on-dark": { label: "warna, untuk latar gelap", variant: "white" },
+    "on-light": { label: "warna, untuk latar terang", variant: "full-color" },
+    "mono-white": { label: "monokrom putih", variant: "mono-white" },
+    "mono-black": { label: "monokrom hitam", variant: "mono-black" },
+  };
+
+/** Media kit + daftar file logo resmi untuk diunduh (dibangun dari aset hasil generate) */
+export const getMediaKit = cache(async (): Promise<MediaKit> => {
+  const kit = getStore().mediaKit;
+  const logos = Object.entries(BRAND_ASSETS.downloads).map(([name, d]) => {
+    const [, lockup, ...rest] = name.split("-") as [
+      string,
+      "horizontal" | "stacked" | "symbol",
+      ...string[],
+    ];
+    const tone = TONE_LABEL[rest.join("-")]!;
+    return {
+      label: `${LOGO_LABEL[lockup]} — ${tone.label}`,
+      variant: tone.variant,
+      lockup,
+      png: {
+        url: `/brand/download/${name}.png`,
+        fileName: `attack-${name}.png`,
+        mimeType: "image/png",
+        sizeBytes: d.sizeBytes,
+      },
+      preview: {
+        src: `/brand/download/${name}-preview.png`,
+        alt: `Logo ATTACK ${LOGO_LABEL[lockup]} ${tone.label}`,
+        width: d.width,
+        height: d.height,
+      },
+    };
+  });
+  return { ...kit, logos: kit.logos.length ? kit.logos : logos };
+});

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { RisingArrow } from "@/components/brand/rising-arrow";
+import { KvArrow } from "@/components/brand/kv-arrow";
 import { Button } from "@/components/ui/button";
 import type { SiteSettings } from "@/types";
 
@@ -21,7 +21,10 @@ export function Hero({ hero }: { hero: SiteSettings["hero"] }) {
           d="M0 300V210h40v-40h30v60h40V120h50v110h30v-70h40v70h25V90h60v140h30V60h45v170h35v-90h40v90h30V150h55v80h40V40h50v190h30v-60h40v60h35V110h60v120h30v-80h45v80h40V180h40v120Z"
         />
       </svg>
-      <RisingArrow className="absolute -right-10 bottom-0 -z-10 size-[22rem] md:right-0 md:size-[34rem]" />
+      <KvArrow
+        priority
+        className="absolute -right-12 bottom-0 -z-10 h-auto w-[22rem] md:right-0 md:w-[38rem]"
+      />
 
       <div className="mx-auto max-w-6xl px-4 pt-16 pb-24 sm:px-6 md:pt-24 md:pb-36 lg:px-8">
         <div className="max-w-2xl space-y-6">

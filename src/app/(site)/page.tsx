@@ -55,7 +55,7 @@ export default async function HomePage() {
           alternateName: org.acronymExpansion,
           legalName: org.legalName,
           url: SITE_URL,
-          logo: `${SITE_URL}/brand/logo-symbol-full-color.svg`,
+          logo: `${SITE_URL}/brand/download/logo-symbol-on-light.png`,
           slogan: org.brandCore.coreMessage,
           description: org.brandCore.positioningStatement,
           address: {

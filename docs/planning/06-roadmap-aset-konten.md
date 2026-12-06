@@ -61,7 +61,7 @@ gantt
 |---|---|---|
 | 1.1 | Init Next.js 16 + TS strict + Tailwind v4 + shadcn, ESLint (`no-restricted-imports @/data`, larangan hex literal), Prettier | 01 |
 | 1.2 | **Token warna resmi** (`#0A1426`, `#E3121B`, `#FFFFFF`, `#F5B400` + turunan), font, `Section tone` | 04 §1–3 |
-| 1.3 | `components/brand/`: `<Logo>` (versi, lockup, clear space, min 120px), `DiagonalStripes`, `RisingArrow`, `DotPattern`, `IconCircle`, `Eyebrow` | 04 §2, §4 |
+| 1.3 | `components/brand/`: `<Logo>` (versi, lockup, clear space, min 120px), `KvArrow`, `DotPattern`, `IconCircle`, `Eyebrow` | 04 §2, §4 |
 | 1.4 | `src/types`, Zod, `lib/content`, `integrity.ts` (guardrail, consent, sumber data, approval) | 02 |
 | 1.5 | `src/data` diisi dari dokumen 00 (brand core, nilai, peran, guardrail, program) + dummy untuk konten lain | 00, 02 |
 | 1.6 | Layout `(site)` & `(secure)`: header (nav mockup + Gabung Gerakan), mobile nav 8 item, footer sign-off, JoinCtaBand | 03 §1 |
@@ -152,9 +152,9 @@ Legenda: **R1** = wajib untuk Proof Ready · **R2** = wajib untuk Public Launch 
 | Item | Rilis |
 |---|---|
 | - [x] Palet warna resmi & rasio ✔ · aturan logo ✔ · graphic language ✔ | R1 |
-| - [ ] **File logo SVG resmi** (full color, putih, gelap, mono; horizontal, stacked, simbol) | R1 |
+| - [x] File logo resmi PNG (warna & monokrom; horizontal, vertikal, logogram) ✔ — **SVG masih diperlukan** untuk cetak/kualitas maksimal | R1 |
 | - [ ] **Nama & file font resmi** (headline, subheadline, body) + lisensi web | R1 |
-| - [ ] Elemen grafis SVG (panah, diagonal, siluet kota, pola titik, shield outline) | R1 |
+| - [x] Key visual panah (`VEKTOR KV`, PNG) ✔ · [ ] elemen grafis lain (siluet kota, pola titik, shield outline) | R1 |
 | - [ ] Media kit (ZIP) | R1 |
 | - [ ] Template sosial media (untuk konsistensi OG & aset kampanye) | R2 |
 
