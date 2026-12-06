@@ -25,6 +25,14 @@ updates:
     directory: /
     schedule: { interval: weekly, day: monday }
     open-pull-requests-limit: 5
+    ignore:
+      # Tipe harus sesuai runtime (Node 24 di Dockerfile & CI) — naik bersama image node
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint belum mendukung TS ≥ 6.1 (peer <6.1.0); TS 7 = compiler baru (Go).
+      # Buka kembali saat typescript-eslint & Next mendukungnya.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     groups:
       minor-patch:
         update-types: [minor, patch]

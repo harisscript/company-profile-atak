@@ -40,14 +40,14 @@ jobs:
       SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/opt/attack-web' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Validasi konfigurasi environment
         run: |
           test -n "$SITE_URL" || { echo "::error::Variable NEXT_PUBLIC_SITE_URL belum diisi di environment ${{ inputs.environment }}"; exit 1; }
           echo "TAG=${{ inputs.environment }}-sha-${GITHUB_SHA::12}" >> "$GITHUB_ENV"
 
-      - uses: docker/setup-buildx-action@v3
+      - uses: docker/setup-buildx-action@v4
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -57,7 +57,7 @@ jobs:
       # NEXT_PUBLIC_* di-inline saat build → image dibangun per environment (dokumen 07 §1)
       - name: Build & push image
         id: build
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: .
           push: true
@@ -124,7 +124,7 @@ jobs:
           ! grep -qi '^set-cookie:' <<<"$lapor" || { echo "::error::/lapor menyetel cookie"; exit 1; }
           echo "Header OK"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: inputs.smoke
         with:
           node-version: 24
