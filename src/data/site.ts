@@ -57,6 +57,10 @@ export const siteSettings: SiteSettings = {
   // QRIS dari ATTACK (docs/referensi). Ganti gambar: node scripts/build-qris-asset.mjs.
   // KONFIRMASI: izin pengumpulan dana publik & kebijakan penerimaan dana (review legal).
   donation: {
+    // Status bagian donasi di /gabung#donasi (dan tautan di /kontak):
+    //   "active"    → QRIS, langkah verifikasi, & tombol unduh ditampilkan (wajib ada qris + download)
+    //   "preparing" → QRIS disembunyikan; tampil "Kanal donasi resmi sedang disiapkan"
+    //                 (pakai saat izin/kebijakan belum siap, QRIS diganti, atau donasi dihentikan sementara)
     status: "active",
     merchantName: "AKSI TALENTA ANTI KORUPSI",
     nmid: "ID1026540540428",
