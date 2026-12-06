@@ -5,8 +5,18 @@ import { AccentRule, Eyebrow, Section } from "@/components/shared/section";
 import { SourceNote } from "@/components/shared/source-note";
 import { cn } from "@/lib/utils";
 import { ContentCard } from "@/components/features/konten/content-card";
+import { EventCard } from "@/components/features/kegiatan/event-card";
 import type { ExplorerDoc } from "@/lib/content-query";
-import type { Campaign, ContextStat, FeatureCard, Organization, Program } from "@/types";
+import type {
+  Campaign,
+  ContextStat,
+  Event,
+  FeatureCard,
+  Organization,
+  ParticipationStat,
+  Partner,
+  Program,
+} from "@/types";
 
 /** 8 kartu fitur (mockup) — langsung di bawah hero, latar navy */
 export function FeatureCardGrid({ cards }: { cards: FeatureCard[] }) {
@@ -46,6 +56,38 @@ export function CoreMessageBand({ message }: { message: string }) {
           {message}
         </p>
       </div>
+    </section>
+  );
+}
+
+/**
+ * Bar statistik dampak (dokumen 03 §2 #3) — HANYA angka riil, masing-masing bersumber & bertanggal.
+ * Tidak dirender bila belum ada data (Home lalu hanya menampilkan CoreMessageBand).
+ * Angka mockup (100K+, 250+, 1.200+, 34) tidak boleh dipakai.
+ */
+export function ImpactStatsBar({ stats }: { stats: ParticipationStat[] }) {
+  if (stats.length === 0) return null;
+  return (
+    <section aria-label="Capaian ATTACK" className="tone-navy bg-navy-900 text-white">
+      <dl
+        className={cn(
+          "mx-auto grid max-w-6xl gap-px px-4 py-10 sm:px-6 lg:px-8",
+          stats.length >= 4 ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-1 sm:grid-cols-3",
+        )}
+      >
+        {stats.slice(0, 4).map((s) => (
+          <div key={s.id} className="flex flex-col-reverse gap-1 p-4 text-center">
+            <dt className="text-sm text-neutral-300">
+              {s.label}
+              <SourceNote source={s.source} className="mt-1" />
+            </dt>
+            <dd className="font-heading text-4xl font-extrabold text-gold tabular-nums md:text-5xl">
+              {s.value.toLocaleString("id-ID")}
+              {s.suffix}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }
@@ -249,6 +291,75 @@ export function ActiveCampaign({ campaign }: { campaign?: Campaign }) {
           className="w-full rounded-lg"
         />
       </div>
+    </Section>
+  );
+}
+
+/** Kegiatan mendatang (maks 3) — tidak dirender bila belum ada agenda */
+export function UpcomingEvents({ events }: { events: Event[] }) {
+  if (events.length === 0) return null;
+  return (
+    <Section tone="muted" aria-labelledby="agenda">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-3">
+          <Eyebrow tone="red">Agenda</Eyebrow>
+          <h2 id="agenda" className="text-3xl font-extrabold md:text-4xl">
+            Kegiatan mendatang
+          </h2>
+        </div>
+        <Link href="/kegiatan" className="inline-flex items-center gap-1 font-semibold text-red">
+          Semua kegiatan <ArrowRight aria-hidden="true" className="size-4" />
+        </Link>
+      </div>
+      <ul className="grid gap-4 md:grid-cols-3">
+        {events.slice(0, 3).map((e) => (
+          <li key={e.id}>
+            <EventCard event={e} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+/** Logo mitra — hanya yang penggunaan logonya disetujui (getPartners); tidak dirender bila kosong */
+export function PartnerLogos({ partners }: { partners: Partner[] }) {
+  if (partners.length === 0) return null;
+  return (
+    <Section tone="light" aria-labelledby="mitra" className="py-12! md:py-16!">
+      <h2
+        id="mitra"
+        className="mb-8 text-center text-eyebrow font-semibold tracking-widest text-neutral-500 uppercase"
+      >
+        Berkolaborasi bersama
+      </h2>
+      <ul className="flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+        {partners.map((p) => {
+          const logo = (
+            // eslint-disable-next-line @next/next/no-img-element -- logo lokal, dimensi eksplisit
+            <img
+              src={p.logo.src}
+              alt={p.logo.alt || p.name}
+              width={p.logo.width}
+              height={p.logo.height}
+              loading="lazy"
+              className="h-12 w-auto object-contain grayscale transition hover:grayscale-0"
+            />
+          );
+          return (
+            <li key={p.id}>
+              {p.url ? (
+                <a href={p.url} target="_blank" rel="noopener noreferrer" title={p.name}>
+                  {logo}
+                  <span className="sr-only"> (situs {p.name}, tab baru)</span>
+                </a>
+              ) : (
+                logo
+              )}
+            </li>
+          );
+        })}
+      </ul>
     </Section>
   );
 }

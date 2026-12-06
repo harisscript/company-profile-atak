@@ -4,8 +4,11 @@ import {
   Approach,
   CoreMessageBand,
   FeatureCardGrid,
+  ImpactStatsBar,
   LatestContent,
+  PartnerLogos,
   ProofPrograms,
+  UpcomingEvents,
   WhyNow,
 } from "@/components/sections/home-sections";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -13,26 +16,43 @@ import {
   getCampaigns,
   getContentList,
   getContextStats,
+  getEvents,
   getFeatureCards,
   getOrganization,
+  getParticipationStats,
+  getPartners,
   getPrograms,
   getSiteSettings,
 } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
-/** Home — struktur mengikuti docs/planning/03-sitemap-spesifikasi-halaman.md §2 (Fase 1: inti) */
+/** Home — struktur mengikuti docs/planning/03-sitemap-spesifikasi-halaman.md §2 — section opsional tampil otomatis bila datanya ada */
 export default async function HomePage() {
-  const [site, cards, org, programs, stats, articles, insights, activeCampaigns] =
-    await Promise.all([
-      getSiteSettings(),
-      getFeatureCards(),
-      getOrganization(),
-      getPrograms(),
-      getContextStats(),
-      getContentList("artikel"),
-      getContentList("data_insight"),
-      getCampaigns({ active: true }),
-    ]);
+  const [
+    site,
+    cards,
+    org,
+    programs,
+    stats,
+    impact,
+    articles,
+    insights,
+    activeCampaigns,
+    upcoming,
+    partners,
+  ] = await Promise.all([
+    getSiteSettings(),
+    getFeatureCards(),
+    getOrganization(),
+    getPrograms(),
+    getContextStats(),
+    getParticipationStats(),
+    getContentList("artikel"),
+    getContentList("data_insight"),
+    getCampaigns({ active: true }),
+    getEvents({ when: "upcoming" }),
+    getPartners(),
+  ]);
   const latest = [...articles, ...insights].sort((a, b) =>
     b.publishedAt.localeCompare(a.publishedAt),
   );
@@ -41,12 +61,15 @@ export default async function HomePage() {
     <>
       <Hero hero={site.hero} />
       <FeatureCardGrid cards={cards} />
+      <ImpactStatsBar stats={impact} />
       <CoreMessageBand message={org.brandCore.coreMessage} />
       <WhyNow org={org} stats={stats} />
       <ProofPrograms programs={programs} />
       <Approach org={org} />
       <ActiveCampaign campaign={activeCampaigns[0]} />
+      <UpcomingEvents events={upcoming} />
       <LatestContent docs={latest} />
+      <PartnerLogos partners={partners} />
       <JsonLd
         data={{
           "@context": "https://schema.org",

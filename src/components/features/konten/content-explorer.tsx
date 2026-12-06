@@ -5,10 +5,12 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { EmptyState } from "@/components/shared/empty-state";
 import {
+  collectTags,
   createSearcher,
   parseExplorerState,
   queryDocs,
   serializeExplorerState,
+  tagLabel,
   type ExplorerDoc,
   type ExplorerState,
 } from "@/lib/content-query";
@@ -18,7 +20,7 @@ import type { ContentCategory, ContentTheme } from "@/types";
 import { ContentCard } from "./content-card";
 
 /**
- * Explorer konten: pencarian Fuse.js + filter kategori/tema/tahun + urutan + paginasi.
+ * Explorer konten: pencarian Fuse.js + filter kategori/tema/tahun/tag + urutan + paginasi.
  * State tersinkron ke URL (router.replace) agar dapat dibagikan — dokumen 03 §5.
  */
 export function ContentExplorer({
@@ -37,9 +39,10 @@ export function ContentExplorer({
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
+  const tags = useMemo(() => collectTags(docs), [docs]);
   const state = useMemo(
-    () => parseExplorerState(new URLSearchParams(params.toString()), { categories, themes }),
-    [params, categories, themes],
+    () => parseExplorerState(new URLSearchParams(params.toString()), { categories, themes, tags }),
+    [params, categories, themes, tags],
   );
   const searcher = useMemo(() => createSearcher(docs), [docs]);
   const result = useMemo(() => queryDocs(docs, state, searcher), [docs, state, searcher]);
@@ -71,7 +74,7 @@ export function ContentExplorer({
     return <EmptyState title={emptyTitle} description={emptyDescription} />;
   }
 
-  const hasFilter = Boolean(state.q || state.kategori || state.tema || state.tahun);
+  const hasFilter = Boolean(state.q || state.kategori || state.tema || state.tahun || state.tag);
   const selectClass =
     "h-11 rounded-md border border-neutral-200 bg-white px-3 text-sm focus-visible:border-navy";
 
@@ -150,6 +153,23 @@ export function ContentExplorer({
               ))}
             </select>
           </label>
+          {tags.length > 0 && (
+            <label className="flex items-center gap-2 text-sm">
+              <span className="text-neutral-500">Tag</span>
+              <select
+                className={selectClass}
+                value={state.tag ?? ""}
+                onChange={(e) => update({ tag: e.target.value || undefined })}
+              >
+                <option value="">Semua tag</option>
+                {tags.map((t) => (
+                  <option key={t} value={t}>
+                    {tagLabel(t)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <label className="flex items-center gap-2 text-sm">
             <span className="text-neutral-500">Urutkan</span>
             <select
@@ -180,6 +200,7 @@ export function ContentExplorer({
       <p aria-live="polite" className="text-sm text-neutral-500">
         Menampilkan {result.items.length} dari {result.total} konten
         {state.q && ` untuk “${state.q}”`}
+        {state.tag && ` bertag “${tagLabel(state.tag)}”`}
       </p>
 
       {result.items.length ? (

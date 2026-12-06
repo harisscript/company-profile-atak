@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { extractToc } from "@/components/shared/markdown";
 import {
+  collectTags,
   PAGE_SIZE,
   parseExplorerState,
   queryDocs,
@@ -101,5 +102,28 @@ describe("utilitas", () => {
 
   it("todayISO memakai zona Asia/Jakarta", () => {
     expect(todayISO(new Date("2026-12-06T18:30:00Z"))).toBe("2026-12-07");
+  });
+});
+
+describe("filter tag", () => {
+  const docs = [
+    doc(1, { tags: ["gratifikasi", "asn"] }),
+    doc(2, { tags: ["asn"] }),
+    doc(3, { tags: ["pengadaan"] }),
+  ];
+
+  it("collectTags: urut frekuensi lalu alfabet", () => {
+    expect(collectTags(docs)).toEqual(["asn", "gratifikasi", "pengadaan"]);
+  });
+
+  it("queryDocs menyaring berdasarkan tag", () => {
+    expect(queryDocs(docs, { ...base, tag: "asn" }).total).toBe(2);
+  });
+
+  it("tag di URL hanya diterima bila memang dipakai konten", () => {
+    const allowed = { categories: [], themes: [], tags: collectTags(docs) };
+    expect(parseExplorerState(new URLSearchParams("tag=asn"), allowed).tag).toBe("asn");
+    expect(parseExplorerState(new URLSearchParams("tag=<script>"), allowed).tag).toBeUndefined();
+    expect(serializeExplorerState({ ...base, tag: "asn" })).toBe("?tag=asn");
   });
 });

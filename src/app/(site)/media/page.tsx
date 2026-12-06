@@ -5,6 +5,7 @@ import { CtaButton } from "@/components/features/program/external-form-button";
 import { CopyButton } from "@/components/shared/copy-button";
 import { EmptyState } from "@/components/shared/empty-state";
 import { PageHeader } from "@/components/shared/page-header";
+import { ProfileVideo } from "@/components/shared/profile-video";
 import { Eyebrow, Section } from "@/components/shared/section";
 import { getContentList, getFaq, getMediaKit, getPeopleByIds } from "@/lib/content";
 import { formatFileSize } from "@/lib/format";
@@ -169,6 +170,27 @@ export default async function MediaPage() {
               );
             })}
           </ul>
+        </Section>
+      )}
+
+      {kit.profileVideo && (
+        <Section tone="light" aria-labelledby="video-profil">
+          <h2 id="video-profil" className="mb-6 text-2xl font-extrabold">
+            Video profil
+          </h2>
+          <ProfileVideo
+            video={kit.profileVideo}
+            title="Video profil ATTACK"
+            className="max-w-4xl"
+          />
+          <a
+            href={kit.profileVideo.src}
+            download
+            className="mt-4 inline-flex items-center gap-2 font-semibold text-red hover:underline"
+          >
+            <Download aria-hidden="true" className="size-4" />
+            Unduh video profil
+          </a>
         </Section>
       )}
 

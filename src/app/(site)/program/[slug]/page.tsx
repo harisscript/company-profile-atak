@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/shared/json-ld";
 import { PageHeader } from "@/components/shared/page-header";
 import { Eyebrow, Section } from "@/components/shared/section";
 import { SourceNote } from "@/components/shared/source-note";
-import { getEvents, getProgramBySlug, getPrograms } from "@/lib/content";
+import { getEvents, getForm, getProgramBySlug, getPrograms } from "@/lib/content";
 import { courseJsonLd, programCreativeWorkJsonLd } from "@/lib/jsonld";
 import { AUDIENCE_LABEL, PROGRAM_STATUS_LABEL, STRATEGIC_ROLE_LABEL } from "@/lib/labels";
 import { buildMetadata } from "@/lib/seo";
@@ -52,6 +52,9 @@ export default async function ProgramDetailPage({ params }: Props) {
     getPrograms(),
   ]);
   const others = all.filter((o) => o.id !== p.id);
+  // CTA melekat (mobile) hanya untuk CTA yang bisa diklik: link internal atau form yang sudah dibuka
+  const forms = await Promise.all(p.ctas.map((c) => (c.formId ? getForm(c.formId) : null)));
+  const stickyCta = p.ctas.find((c, i) => c.href || (forms[i]?.isOpen && forms[i]?.url));
 
   return (
     <>
@@ -232,6 +235,23 @@ export default async function ProgramDetailPage({ params }: Props) {
           ))}
         </ul>
       </Section>
+      {stickyCta && (
+        // CTA melekat di bawah layar khusus mobile (dokumen 04: "sticky bottom di mobile").
+        // Ruang di bawah halaman disediakan lewat body:has([data-sticky-cta]) di globals.css.
+        <div
+          data-sticky-cta
+          data-print-hide
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden"
+        >
+          <CtaButton
+            label={stickyCta.label}
+            formId={stickyCta.formId}
+            href={stickyCta.href}
+            showNote={false}
+            className="w-full"
+          />
+        </div>
+      )}
       <JsonLd
         data={
           p.slug === "integrity-class" ? courseJsonLd(p, upcoming) : programCreativeWorkJsonLd(p)

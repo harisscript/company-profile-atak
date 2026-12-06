@@ -148,6 +148,12 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+  /* Ruang untuk CTA melekat (halaman program, mobile) agar tidak menutupi footer */
+  @media (width < 48rem) {
+    body:has([data-sticky-cta]) {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
