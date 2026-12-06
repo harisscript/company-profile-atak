@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "../globals.css";
 import { Analytics } from "@/components/layout/analytics";
 import { JoinCtaBand } from "@/components/layout/join-cta-band";
+import { PreviewBanner } from "@/components/layout/preview-banner";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader, SkipLink } from "@/components/layout/site-header";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -22,6 +23,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <html lang="id" className={fontVariables}>
       <body className="flex min-h-dvh flex-col">
         <SkipLink />
+        <PreviewBanner />
         <TooltipProvider>
           <SiteHeader />
           <main id="konten" className="flex-1">

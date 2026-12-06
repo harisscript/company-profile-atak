@@ -27,6 +27,8 @@ const STATIC: { path: string; priority: number; freq: "weekly" | "monthly" | "ye
   { path: "/lapor/keamanan-digital", priority: 0.5, freq: "yearly" },
 ];
 
+export const dynamic = "force-static";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [programs, eventSlugs, articles, insights, releases, campaigns] = await Promise.all([
     getPrograms(),

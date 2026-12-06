@@ -9,6 +9,7 @@ import { formatDate, formatFileSize } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo";
 import type { LegalDocument } from "@/types";
 import { downloadAttrs } from "@/lib/analytics";
+import { asset } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "Legalitas",
@@ -32,7 +33,7 @@ function DocAction({ doc }: { doc: LegalDocument }) {
     <div className="flex flex-wrap gap-3 text-sm">
       {doc.disclosure !== "metadata_only" && doc.file ? (
         <a
-          href={doc.file.url}
+          href={asset(doc.file.url)}
           download
           {...downloadAttrs(doc.file.url, "legalitas")}
           className="inline-flex items-center gap-1 font-semibold text-red hover:underline"

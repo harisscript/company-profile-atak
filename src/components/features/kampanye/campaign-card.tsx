@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { formatDate } from "@/lib/format";
 import type { Campaign } from "@/types";
+import { asset } from "@/lib/site";
 
 export function campaignStatus(c: Pick<Campaign, "periodStart" | "periodEnd">, today: string) {
   if (c.periodStart > today) return "Segera";
@@ -18,7 +19,7 @@ export function CampaignCard({ campaign: c, status }: { campaign: Campaign; stat
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- key visual lokal */}
       <img
-        src={c.keyVisual.src}
+        src={asset(c.keyVisual.src)}
         alt={c.keyVisual.alt}
         width={c.keyVisual.width}
         height={c.keyVisual.height}

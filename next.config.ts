@@ -111,4 +111,19 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+/**
+ * Mode PRATINJAU GitHub Pages (scripts/build-pages-preview.mjs) — BUKAN untuk produksi.
+ * Static export di subpath; header, redirect, proxy (/lapor nonce), dan standalone tidak berlaku.
+ */
+const isPagesPreview = process.env.NEXT_PUBLIC_PAGES_PREVIEW === "1";
+const pagesPreviewConfig: NextConfig = {
+  ...nextConfig,
+  output: "export",
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
+  trailingSlash: true,
+  images: { ...nextConfig.images, unoptimized: true },
+  headers: undefined,
+  redirects: undefined,
+};
+
+export default isPagesPreview ? pagesPreviewConfig : nextConfig;

@@ -1,6 +1,7 @@
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { cn } from "@/lib/utils";
+import { asset } from "@/lib/site";
 
 /**
  * Renderer RichText (Markdown, fase 1). Raw HTML TIDAK dirender (default react-markdown) →
@@ -64,7 +65,7 @@ const components: Components = {
   img: ({ src, alt }) =>
     typeof src === "string" && src.startsWith("/") ? (
       // eslint-disable-next-line @next/next/no-img-element -- gambar konten lokal
-      <img src={src} alt={alt ?? ""} className="mt-6 rounded-lg" loading="lazy" />
+      <img src={asset(src)} alt={alt ?? ""} className="mt-6 rounded-lg" loading="lazy" />
     ) : null,
   table: ({ children }) => (
     <div className="mt-6 overflow-x-auto">

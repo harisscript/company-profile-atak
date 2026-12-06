@@ -8,6 +8,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import type { BoardMemberView } from "@/types";
+import { asset } from "@/lib/site";
 
 function initials(name: string) {
   return name
@@ -31,7 +32,7 @@ export function PersonCard({ view }: { view: BoardMemberView }) {
         <div className="aspect-[4/5] overflow-hidden rounded-md bg-navy">
           {showPhoto ? (
             // eslint-disable-next-line @next/next/no-img-element -- foto lokal sudah dioptimasi sebelum commit
-            <img src={p.photo!.src} alt={p.photo!.alt} className="size-full object-cover" />
+            <img src={asset(p.photo!.src)} alt={p.photo!.alt} className="size-full object-cover" />
           ) : (
             <span className="flex size-full items-center justify-center text-3xl font-extrabold text-gold">
               {initials(p.fullName)}

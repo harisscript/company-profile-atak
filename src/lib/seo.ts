@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "./site";
+import { IS_PAGES_PREVIEW, SITE_URL } from "./site";
 
 const SITE_NAME = "ATTACK";
 const DEFAULT_TITLE = "ATTACK — Integritas bukan jargon, tetapi standar kepemimpinan publik";
@@ -31,6 +31,8 @@ export const baseMetadata: Metadata = {
   twitter: { card: "summary_large_image", images: [DEFAULT_OG_IMAGE] },
   formatDetection: { telephone: false, email: false, address: false },
   alternates: { canonical: "/" },
+  // Pratinjau GitHub Pages tidak boleh diindeks mesin pencari
+  ...(IS_PAGES_PREVIEW && { robots: { index: false, follow: false } }),
 };
 
 /**
@@ -67,6 +69,6 @@ export function buildMetadata({
       description: desc,
       ...(images && { images }),
     },
-    robots: noIndex ? { index: false, follow: false } : undefined,
+    robots: noIndex || IS_PAGES_PREVIEW ? { index: false, follow: false } : undefined,
   };
 }

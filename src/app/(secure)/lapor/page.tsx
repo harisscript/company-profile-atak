@@ -10,6 +10,7 @@ import {
 import { JsonLd } from "@/components/shared/json-ld";
 import { getFaq, getOfficialChannels } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
+import { IS_PAGES_PREVIEW } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "Lapor Penyalahgunaan — Panduan & Kanal Resmi",
@@ -28,7 +29,7 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
 
 /** docs/planning/03-sitemap-spesifikasi-halaman.md §10.1 — ADR-004 (panduan & rujukan) */
 export default async function LaporPage() {
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const nonce = IS_PAGES_PREVIEW ? undefined : ((await headers()).get("x-nonce") ?? undefined);
   const [channels, faqs] = await Promise.all([getOfficialChannels(), getFaq("lapor")]);
 
   return (

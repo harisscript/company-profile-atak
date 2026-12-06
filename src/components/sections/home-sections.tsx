@@ -17,6 +17,7 @@ import type {
   Partner,
   Program,
 } from "@/types";
+import { asset } from "@/lib/site";
 
 /** 8 kartu fitur (mockup) — langsung di bawah hero, latar navy */
 export function FeatureCardGrid({ cards }: { cards: FeatureCard[] }) {
@@ -281,7 +282,7 @@ export function ActiveCampaign({ campaign }: { campaign?: Campaign }) {
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element -- key visual lokal */}
         <img
-          src={campaign.keyVisual.src}
+          src={asset(campaign.keyVisual.src)}
           alt={campaign.keyVisual.alt}
           width={campaign.keyVisual.width}
           height={campaign.keyVisual.height}
@@ -336,7 +337,7 @@ export function PartnerLogos({ partners }: { partners: Partner[] }) {
           const logo = (
             // eslint-disable-next-line @next/next/no-img-element -- logo lokal, dimensi eksplisit
             <img
-              src={p.logo.src}
+              src={asset(p.logo.src)}
               alt={p.logo.alt || p.name}
               width={p.logo.width}
               height={p.logo.height}

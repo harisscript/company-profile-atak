@@ -12,6 +12,7 @@ import { formatFileSize } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 import { downloadAttrs } from "@/lib/analytics";
+import { asset } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
   title: "Media & Publikasi",
@@ -150,7 +151,7 @@ export default async function MediaPage() {
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element -- pratinjau logo resmi */}
                     <img
-                      src={l.preview.src}
+                      src={asset(l.preview.src)}
                       alt={l.preview.alt}
                       loading="lazy"
                       className="max-h-full max-w-full object-contain"
@@ -159,7 +160,7 @@ export default async function MediaPage() {
                   <div className="border-t border-neutral-200 p-4">
                     <p className="text-sm font-semibold">{l.label}</p>
                     <a
-                      href={l.png.url}
+                      href={asset(l.png.url)}
                       download={l.png.fileName}
                       {...downloadAttrs(l.png.url, "logo")}
                       className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-red hover:underline"
@@ -186,7 +187,7 @@ export default async function MediaPage() {
             className="max-w-4xl"
           />
           <a
-            href={kit.profileVideo.src}
+            href={asset(kit.profileVideo.src)}
             download
             {...downloadAttrs(kit.profileVideo.src, "video")}
             className="mt-4 inline-flex items-center gap-2 font-semibold text-red hover:underline"
@@ -207,7 +208,7 @@ export default async function MediaPage() {
               {docs.map((d) => (
                 <li key={d.label}>
                   <a
-                    href={d.file!.url}
+                    href={asset(d.file!.url)}
                     download
                     {...downloadAttrs(d.file!.url, "media-kit")}
                     className="inline-flex items-center gap-2 font-semibold text-red hover:underline"

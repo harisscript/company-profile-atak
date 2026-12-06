@@ -13,13 +13,15 @@ import { CAMPAIGN_ASSET_LABEL } from "@/lib/labels";
 import { todayISO } from "@/lib/events";
 import { buildMetadata } from "@/lib/seo";
 import { downloadAttrs } from "@/lib/analytics";
+import { asset } from "@/lib/site";
+import { slugParams } from "@/lib/static-params";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return (await getCampaignSlugs()).map((slug) => ({ slug }));
+  return slugParams(await getCampaignSlugs());
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -103,7 +105,7 @@ export default async function KampanyeDetailPage({ params }: Props) {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- pratinjau lokal */}
                 <img
-                  src={a.preview.src}
+                  src={asset(a.preview.src)}
                   alt={a.preview.alt}
                   width={a.preview.width}
                   height={a.preview.height}
@@ -116,7 +118,7 @@ export default async function KampanyeDetailPage({ params }: Props) {
                   </p>
                   <p className="font-semibold">{a.label}</p>
                   <a
-                    href={a.file.url}
+                    href={asset(a.file.url)}
                     download
                     {...downloadAttrs(a.file.url, "kampanye")}
                     className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-navy hover:text-red"

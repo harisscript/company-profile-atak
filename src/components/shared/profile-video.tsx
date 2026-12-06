@@ -1,4 +1,5 @@
 import type { VideoAsset } from "@/types";
+import { asset } from "@/lib/site";
 
 /**
  * Video profil self-hosted (dokumen 03 §3.2): poster, `preload="none"` (tidak mengunduh apa pun
@@ -19,18 +20,24 @@ export function ProfileVideo({
         controls
         preload="none"
         playsInline
-        poster={video.poster.src}
+        poster={asset(video.poster.src)}
         width={video.poster.width}
         height={video.poster.height}
         aria-label={title}
         className="aspect-video h-auto w-full rounded-lg bg-navy"
       >
-        <source src={video.src} type={video.type} />
+        <source src={asset(video.src)} type={video.type} />
         {video.captionsVtt && (
-          <track kind="captions" src={video.captionsVtt} srcLang="id" label="Indonesia" default />
+          <track
+            kind="captions"
+            src={asset(video.captionsVtt)}
+            srcLang="id"
+            label="Indonesia"
+            default
+          />
         )}
         Peramban Anda tidak mendukung pemutar video.{" "}
-        <a href={video.src} className="underline">
+        <a href={asset(video.src)} className="underline">
           Unduh video
         </a>
         .

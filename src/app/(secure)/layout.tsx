@@ -3,10 +3,12 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import "../globals.css";
 import { Logo } from "@/components/brand/logo";
+import { PreviewBanner } from "@/components/layout/preview-banner";
 import { QuickExitButton } from "@/components/layout/quick-exit-button";
 import { getSiteSettings } from "@/lib/content";
 import { fontVariables } from "@/lib/fonts";
 import { baseMetadata } from "@/lib/seo";
+import { IS_PAGES_PREVIEW } from "@/lib/site";
 
 /**
  * ROOT LAYOUT TERPISAH untuk area "Lapor Penyalahgunaan" (ADR-004, ADR-005, ADR-010).
@@ -19,7 +21,9 @@ export const metadata: Metadata = baseMetadata;
 export const viewport: Viewport = { themeColor: "#0A1426" };
 
 export default async function SecureLayout({ children }: { children: React.ReactNode }) {
-  await headers(); // opt-in dynamic rendering (nonce diterapkan otomatis oleh Next.js)
+  // opt-in dynamic rendering (nonce diterapkan otomatis oleh Next.js).
+  // Pratinjau GitHub Pages = static export → tanpa nonce (tidak ada proxy/CSP server).
+  if (!IS_PAGES_PREVIEW) await headers();
   const site = await getSiteSettings();
 
   return (
@@ -31,6 +35,7 @@ export default async function SecureLayout({ children }: { children: React.React
         >
           Lewati ke konten utama
         </a>
+        <PreviewBanner />
         <header className="tone-navy border-b border-white/10 bg-navy">
           <div className="mx-auto flex h-16 max-w-4xl items-center justify-between gap-4 px-4 sm:px-6">
             <QuickExitButton url={site.quickExitUrl} />

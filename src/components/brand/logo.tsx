@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { BRAND_ASSETS } from "@/lib/brand-assets.generated";
+import { asset } from "@/lib/site";
 
 /**
  * Logo ATTACK — dari file RESMI (public/brand, dihasilkan scripts/build-brand-assets.mjs).
@@ -41,8 +42,8 @@ export function Logo({
   return (
     // eslint-disable-next-line @next/next/no-img-element -- lihat komentar di atas
     <img
-      src={`/brand/${name}.png`}
-      srcSet={`/brand/${name}.png 1x, /brand/${name}@2x.png 2x`}
+      src={asset(`/brand/${name}.png`)}
+      srcSet={`${asset(`/brand/${name}.png`)} 1x, ${asset(`/brand/${name}@2x.png`)} 2x`}
       alt="ATTACK"
       width={w}
       height={h}

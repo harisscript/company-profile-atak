@@ -3,6 +3,7 @@ import { FileDown } from "lucide-react";
 import type { ExplorerDoc } from "@/lib/content-query";
 import { formatDate } from "@/lib/format";
 import { CONTENT_CATEGORY_LABEL, SECTION_PATH } from "@/lib/labels";
+import { asset } from "@/lib/site";
 
 /** Kartu konten untuk listing artikel, data & insight, dan siaran pers */
 export function ContentCard({ doc }: { doc: Omit<ExplorerDoc, "authors" | "year"> }) {
@@ -14,7 +15,7 @@ export function ContentCard({ doc }: { doc: Omit<ExplorerDoc, "authors" | "year"
       {doc.coverImage && (
         // eslint-disable-next-line @next/next/no-img-element -- gambar lokal, dimensi eksplisit
         <img
-          src={doc.coverImage.src}
+          src={asset(doc.coverImage.src)}
           alt={doc.coverImage.alt}
           width={doc.coverImage.width}
           height={doc.coverImage.height}

@@ -10,13 +10,14 @@ import { isEventPast } from "@/lib/events";
 import { EVENT_MODE_LABEL, EVENT_TYPE_LABEL } from "@/lib/labels";
 import { buildMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
+import { slugParams } from "@/lib/static-params";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return (await getEventSlugs()).map((slug) => ({ slug }));
+  return slugParams(await getEventSlugs());
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

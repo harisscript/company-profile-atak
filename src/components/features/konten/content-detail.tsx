@@ -13,6 +13,7 @@ import { SITE_URL } from "@/lib/site";
 import type { Content } from "@/types";
 import { ContentCard } from "./content-card";
 import { downloadAttrs } from "@/lib/analytics";
+import { asset } from "@/lib/site";
 
 const LICENSE_LABEL = {
   "CC-BY-4.0": "CC BY 4.0",
@@ -134,7 +135,7 @@ export async function ContentDetail({ content: c, crumbs }: { content: Content; 
             <div className="flex flex-wrap gap-2">
               {c.file && (
                 <a
-                  href={c.file.url}
+                  href={asset(c.file.url)}
                   download
                   {...downloadAttrs(c.file.url, c.section)}
                   className="inline-flex h-10 items-center gap-2 rounded-md bg-red px-3 text-sm font-semibold text-white hover:bg-red-700"
@@ -145,7 +146,7 @@ export async function ContentDetail({ content: c, crumbs }: { content: Content; 
               )}
               {c.dataset && (
                 <a
-                  href={c.dataset.url}
+                  href={asset(c.dataset.url)}
                   download
                   {...downloadAttrs(c.dataset.url, "dataset")}
                   className="inline-flex h-10 items-center gap-2 rounded-md border border-neutral-200 px-3 text-sm font-semibold"

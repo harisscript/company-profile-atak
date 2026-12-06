@@ -5,6 +5,7 @@ import { programSlug } from "@/lib/schemas";
 export const alt = "Program ATTACK";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
+export const dynamic = "force-static";
 export const dynamicParams = false;
 
 export async function generateStaticParams() {

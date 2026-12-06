@@ -3,13 +3,14 @@ import { notFound } from "next/navigation";
 import { ContentDetail } from "@/components/features/konten/content-detail";
 import { getContentBySlug, getContentSlugs } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
+import { slugParams } from "@/lib/static-params";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return (await getContentSlugs("siaran_pers")).map((slug) => ({ slug }));
+  return slugParams(await getContentSlugs("siaran_pers"));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

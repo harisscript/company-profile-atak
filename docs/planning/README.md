@@ -138,6 +138,14 @@ Pendaftaran Integrity Class & Training, relawan ("Gabung Gerakan"), kemitraan, n
 
 ---
 
+### ADR-012 — Pratinjau di GitHub Pages *(baru, Desember 2026)*
+- **Keputusan:** sebelum VPS & domain siap, situs dipratinjau di `https://harisscript.github.io/company-profile-atak/` lewat static export (`npm run build:pages-preview`, workflow `pages-preview.yml` setelah CI lulus). **Bukan** peluncuran publik.
+- **Pembeda dari produksi:** subpath `/company-profile-atak` (helper `asset()` untuk path gambar/PDF), noindex + robots `Disallow: /`, pita "PRATINJAU" di setiap halaman, analytics mati. Tidak ada header keamanan server, redirect, maupun proxy — `/lapor` **tanpa CSP nonce** di pratinjau. GitHub mencatat IP pengunjung Pages.
+- **Ditolak sebagai hosting publik:** GitHub Pages (tanpa header keamanan & CSP nonce `/lapor`) dan Vercel (log platform `/lapor` di luar kendali) — keduanya bertentangan dengan Kebijakan Privasi & ADR-004/005. Produksi tetap VPS (dokumen 07).
+- **Dampak ke kode produksi:** nol perilaku — semua pembeda bergantung pada `NEXT_PUBLIC_PAGES_PREVIEW=1`; route OG kini eksplisit `force-static` (memang sudah statis). Diverifikasi: audit privasi 20/20 & smoke 236/236 pada build produksi.
+
+---
+
 ## 6. Glosarium
 
 | Istilah | Arti |

@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { BRAND_ASSETS } from "@/lib/brand-assets.generated";
+import { asset } from "@/lib/site";
 
 /**
  * Key visual resmi "panah ke atas" merah-emas (VEKTOR KV dari Brand Identity).
@@ -18,8 +19,8 @@ export function KvArrow({
   return (
     // eslint-disable-next-line @next/next/no-img-element -- gambar dekoratif, lihat logo.tsx
     <img
-      src="/brand/kv-arrow-768.webp"
-      srcSet="/brand/kv-arrow-768.webp 768w, /brand/kv-arrow-1536.webp 1536w"
+      src={asset("/brand/kv-arrow-768.webp")}
+      srcSet={`${asset("/brand/kv-arrow-768.webp")} 768w, ${asset("/brand/kv-arrow-1536.webp")} 1536w`}
       sizes="(min-width: 768px) 34rem, 22rem"
       alt=""
       aria-hidden="true"
