@@ -4,7 +4,9 @@ import { Icon, IconCircle } from "@/components/brand/icon";
 import { AccentRule, Eyebrow, Section } from "@/components/shared/section";
 import { SourceNote } from "@/components/shared/source-note";
 import { cn } from "@/lib/utils";
-import type { ContextStat, FeatureCard, Organization, Program } from "@/types";
+import { ContentCard } from "@/components/features/konten/content-card";
+import type { ExplorerDoc } from "@/lib/content-query";
+import type { Campaign, ContextStat, FeatureCard, Organization, Program } from "@/types";
 
 /** 8 kartu fitur (mockup) — langsung di bawah hero, latar navy */
 export function FeatureCardGrid({ cards }: { cards: FeatureCard[] }) {
@@ -187,6 +189,66 @@ export function Approach({ org }: { org: Organization }) {
           );
         })}
       </ul>
+    </Section>
+  );
+}
+
+/** Konten terbaru (artikel + data & insight) — tidak dirender bila kosong */
+export function LatestContent({ docs }: { docs: ExplorerDoc[] }) {
+  if (docs.length === 0) return null;
+  return (
+    <Section tone="light" aria-labelledby="terbaru">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-3">
+          <Eyebrow tone="red">Artikel & insight</Eyebrow>
+          <h2 id="terbaru" className="text-3xl font-extrabold md:text-4xl">
+            Terbaru dari ATTACK
+          </h2>
+        </div>
+        <Link href="/artikel" className="inline-flex items-center gap-1 font-semibold text-red">
+          Semua artikel <ArrowRight aria-hidden="true" className="size-4" />
+        </Link>
+      </div>
+      <ul className="grid gap-5 md:grid-cols-3">
+        {docs.slice(0, 3).map((d) => (
+          <li key={d.id}>
+            <ContentCard doc={d} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+/** Kampanye aktif — tidak dirender bila tidak ada */
+export function ActiveCampaign({ campaign }: { campaign?: Campaign }) {
+  if (!campaign) return null;
+  return (
+    <Section tone="navy" aria-labelledby="kampanye-aktif">
+      <div className="grid items-center gap-8 lg:grid-cols-2">
+        <div className="space-y-4">
+          <Eyebrow>Kampanye aktif</Eyebrow>
+          <h2 id="kampanye-aktif" className="text-3xl font-extrabold uppercase md:text-4xl">
+            {campaign.headline}
+          </h2>
+          <p className="text-neutral-300">{campaign.summary}</p>
+          <Link
+            href={`/kampanye/${campaign.slug}`}
+            className="inline-flex items-center gap-1 font-semibold text-gold"
+          >
+            Ikuti kampanye <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- key visual lokal */}
+        <img
+          src={campaign.keyVisual.src}
+          alt={campaign.keyVisual.alt}
+          width={campaign.keyVisual.width}
+          height={campaign.keyVisual.height}
+          loading="lazy"
+          className="w-full rounded-lg"
+        />
+      </div>
     </Section>
   );
 }

@@ -10,3 +10,8 @@ export function isEventPast(
 ): boolean {
   return new Date(e.endAt ?? e.startAt).getTime() < now;
 }
+
+/** Tanggal hari ini (zona Asia/Jakarta) format YYYY-MM-DD — dievaluasi saat build/render */
+export function todayISO(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(now);
+}

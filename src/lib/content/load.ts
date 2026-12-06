@@ -11,6 +11,7 @@ import {
 } from "@/data/site";
 import { events, programs } from "@/data/programs";
 import * as col from "@/data/collections";
+import { mediaKit } from "@/data/media-kit";
 import { checkIntegrity } from "./integrity";
 
 /**
@@ -75,6 +76,7 @@ export function loadStore() {
       z.array(s.checklistCriterionSchema),
       col.checklistCriteria,
     ),
+    mediaKit: parse("mediaKit", s.mediaKitSchema, mediaKit),
     officialChannels: parse(
       "officialChannels",
       z.array(s.officialChannelSchema),

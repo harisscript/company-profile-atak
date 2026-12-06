@@ -12,7 +12,8 @@ import type {
   Paginated,
   ProgramSlug,
 } from "@/types";
-import { isEventPast } from "@/lib/events";
+import type { ExplorerDoc } from "@/lib/content-query";
+import { isEventPast, todayISO } from "@/lib/events";
 import { getStore } from "./store";
 
 /**
@@ -50,7 +51,7 @@ export const getProgramBySlug = cache(
 /** Anggota organ aktif (periode belum berakhir) yang sudah memberi consent, terurut rank */
 export const getBoard = cache(async (board: BoardType): Promise<BoardMemberView[]> => {
   const { people, boardMemberships } = getStore();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayISO();
   return published(boardMemberships)
     .filter((m) => m.board === board && (!m.periodEnd || m.periodEnd >= today))
     .sort((a, b) => Number(b.isChair) - Number(a.isChair) || a.rank - b.rank)
@@ -130,7 +131,7 @@ export const getContentBySlug = cache(
 );
 
 export const getCampaigns = cache(async (opts: { active?: boolean } = {}) => {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayISO();
   return published(getStore().campaigns)
     .filter((c) => {
       if (opts.active === undefined) return true;
@@ -185,3 +186,54 @@ export const getContextStats = cache(async () => [...getStore().contextStats].so
 export const getParticipationStats = cache(async () =>
   [...getStore().participationStats].sort(byOrder),
 );
+
+/** Dokumen ringan untuk explorer (listing + pencarian client-side) — dokumen 03 §5 */
+export const getContentList = cache(async (section: ContentSection): Promise<ExplorerDoc[]> => {
+  const { contents, people } = getStore();
+  return published(contents)
+    .filter((c) => c.section === section)
+    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+    .map((c) => ({
+      id: c.id,
+      slug: c.slug,
+      section: c.section,
+      category: c.category,
+      title: c.title,
+      themes: c.themes,
+      tags: c.tags,
+      publishedAt: c.publishedAt,
+      abstract: c.abstract,
+      coverImage: c.coverImage,
+      readingTime: c.readingTime,
+      hasFile: Boolean(c.file),
+      year: Number(c.publishedAt.slice(0, 4)),
+      authors: [
+        ...c.authorIds.flatMap((id) => people.find((p) => p.id === id)?.fullName ?? []),
+        ...(c.externalAuthors ?? []),
+      ],
+    }));
+});
+
+export const getContentSlugs = cache(async (section: ContentSection) =>
+  published(getStore().contents)
+    .filter((c) => c.section === section)
+    .map((c) => c.slug),
+);
+
+export const getContentByIds = cache(async (ids: string[]) =>
+  published(getStore().contents).filter((c) => ids.includes(c.id)),
+);
+
+export const getPeopleByIds = cache(async (ids: string[]) =>
+  published(getStore().people).filter((p) => ids.includes(p.id) && p.consent.granted),
+);
+
+export const getCampaignBySlug = cache(
+  async (slug: string) => published(getStore().campaigns).find((c) => c.slug === slug) ?? null,
+);
+
+export const getCampaignSlugs = cache(async () =>
+  published(getStore().campaigns).map((c) => c.slug),
+);
+
+export const getMediaKit = cache(async () => getStore().mediaKit);
