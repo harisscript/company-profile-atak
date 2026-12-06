@@ -1,0 +1,17 @@
+.git
+.github
+.next
+node_modules
+docs
+tests
+coverage
+playwright-report
+test-results
+*.md
+!public/**/*.md
+.env*
+!.env.example
+docker/nginx/certs
+compose*.yaml
+Dockerfile
+.dockerignore

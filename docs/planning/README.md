@@ -122,6 +122,13 @@ Pendaftaran Integrity Class & Training, relawan ("Gabung Gerakan"), kemitraan, n
 
 ---
 
+### ADR-010 — Keputusan teknis Fase 1 untuk Next.js 16.5 *(baru, saat implementasi)*
+- **`cacheComponents` & `partialPrefetching` dinonaktifkan** (default `create-next-app` 16.5 mengaktifkannya). Alasan: situs murni statis dari data lokal; dokumentasi Next menyatakan nonce-based CSP **tidak kompatibel** dengan Partial Prerendering; dan React `<Activity>` (bagian dari Cache Components) mempertahankan state halaman setelah navigasi — tidak diinginkan untuk isian `/lapor/latihan`. Catatan: Next menyatakan kedua fitur akan wajib di major berikutnya → evaluasi ulang (mis. SRI/hash-based CSP) saat upgrade.
+- **Dua root layout**: `src/app/(site)/layout.tsx` dan `src/app/(secure)/layout.tsx`. Berpindah antar root layout selalu memicu *full page load*, sehingga skrip analytics & CSP longgar dari halaman umum **tidak pernah terbawa** ke `/lapor`. Konsekuensi: memakai `global-not-found.tsx` (flag eksperimental `experimental.globalNotFound`).
+- **Skema Zod sebagai sumber kebenaran**: tipe di `src/types` diturunkan dengan `z.infer` (bukan interface terpisah) agar tipe & validasi tidak pernah berbeda. Struktur field tetap sesuai dokumen 02.
+- **`<Logo>` memakai `<img>` biasa**, bukan `next/image`, karena `next/image` menyisipkan atribut `style` inline yang diblokir CSP ketat di `/lapor`.
+- **Repository layer dipecah**: `load.ts` (murni, dipakai skrip `validate:content`) dan `store.ts`/`index.ts` (`server-only`, dipakai halaman).
+
 ## 6. Glosarium
 
 | Istilah | Arti |

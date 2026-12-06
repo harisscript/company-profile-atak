@@ -1,0 +1,21 @@
+# Override production: image dari GHCR (tanpa build di server) — docs/planning/07-docker-deployment.md §5.3
+services:
+  app:
+    build: !reset null
+    image: ghcr.io/harisscript/company-profile-atak:${IMAGE_TAG:?IMAGE_TAG wajib diisi}
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { memory: 512m, cpus: "1.0" }
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  nginx:
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits: { memory: 128m }
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }

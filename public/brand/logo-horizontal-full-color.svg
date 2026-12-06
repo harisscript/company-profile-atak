@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 80" role="img" aria-label="ATTACK">
+  <!-- PLACEHOLDER — ganti dengan logo resmi ATTACK (public/brand/README.md) -->
+  <path d="M8 10 L40 4 L72 10 L72 38 C72 58 56 70 40 76 C24 70 8 58 8 38 Z" fill="none" stroke="#F5B400" stroke-width="5"/>
+  <path d="M22 62 L40 18 L58 62" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M18 66 L66 20" stroke="#E3121B" stroke-width="7" stroke-linecap="round"/>
+  <path d="M58 16 L72 12 L68 26 Z" fill="#F5B400"/>
+  <text x="92" y="58" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="800" letter-spacing="2" fill="#FFFFFF">ATTACK</text>
+</svg>

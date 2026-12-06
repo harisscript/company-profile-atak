@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Design tokens ATTACK — sumber: Brand Identity Visual ATTACK (docs/planning/04-design-system-uiux.md)
+ * Warna resmi: Navy #0A1426 (55%) · Putih #FFFFFF (20%) · Merah #E3121B (15%) · Emas #F5B400 (10%)
+ * Jangan menambah warna brand baru di luar file ini.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* --- Warna resmi --- */
+  --color-navy: #0a1426;
+  --color-red: #e3121b;
+  --color-gold: #f5b400;
+  --color-white: #ffffff;
+
+  /* --- Turunan UI (diturunkan dari warna resmi) --- */
+  --color-navy-900: #060d1a;
+  --color-navy-800: #0f1c33;
+  --color-navy-700: #14213a;
+  --color-red-700: #b80e16;
+  --color-gold-600: #d69e00;
+
+  --color-neutral-50: #f5f7fa;
+  --color-neutral-200: #e1e6ee;
+  --color-neutral-300: #a7b3c6;
+  --color-neutral-500: #6b7a90;
+  --color-neutral-800: #1c2433;
+
+  /* --- Status (UI saja, dibedakan dari merah brand) --- */
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-info: #1d4ed8;
+  --color-error: #b91c1c;
+
+  /* --- Tipografi (sementara — menunggu font resmi, dokumen 00 §10) --- */
+  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-subheading: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --text-display: clamp(2.375rem, 1.6rem + 3.9vw, 4.25rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.01em;
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--letter-spacing: 0.12em;
+
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  --animate-rise: rise 0.8s ease-out both;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translate(-24px, 24px);
+    }
+    to {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+  }
+}
+
+/* Pemetaan variabel shadcn → token brand (default: section terang) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: #ffffff;
+  --foreground: #0a1426;
+  --card: #ffffff;
+  --card-foreground: #0a1426;
+  --popover: #ffffff;
+  --popover-foreground: #0a1426;
+  --primary: #e3121b; /* CTA utama: merah (teks putih 4.81:1) */
+  --primary-foreground: #ffffff;
+  --secondary: #0a1426;
+  --secondary-foreground: #ffffff;
+  --muted: #f5f7fa;
+  --muted-foreground: #4a5568;
+  --accent: #f5b400; /* aksen strategis: emas (teks navy 10:1) */
+  --accent-foreground: #0a1426;
+  --destructive: #b91c1c;
+  --border: #e1e6ee;
+  --input: #e1e6ee;
+  --ring: #0a1426;
+}
+
+/* Section bertema navy — dipasang oleh <Section tone="navy"> */
+.tone-navy {
+  --background: #0a1426;
+  --foreground: #ffffff;
+  --card: #0f1c33;
+  --card-foreground: #ffffff;
+  --popover: #0f1c33;
+  --popover-foreground: #ffffff;
+  --muted: #14213a;
+  --muted-foreground: #a7b3c6;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.15);
+  --ring: #f5b400;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+  }
+  body {
+    @apply bg-navy text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Pola titik "data point dots" (graphic language resmi) */
+  .bg-dots {
+    background-image: radial-gradient(rgb(255 255 255 / 0.14) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+  }
+}

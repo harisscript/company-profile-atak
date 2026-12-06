@@ -57,11 +57,12 @@ company-profile-atak/
 ├── src/
 │   ├── app/
 │   │   ├── api/health/route.ts      # Healthcheck Docker
-│   │   ├── layout.tsx · globals.css · not-found.tsx · error.tsx
+│   │   ├── globals.css                      # (tidak ada app/layout.tsx — 2 root layout di route group)
 │   │   ├── sitemap.ts · robots.ts · manifest.ts · icon.svg · apple-icon.png · opengraph-image.tsx
 │   │   │
+│   │   ├── global-not-found.tsx             # 404 global (wajib karena ada 2 root layout — ADR-010)
 │   │   ├── (site)/
-│   │   │   ├── layout.tsx                       # SiteHeader + SiteFooter + JoinCtaBand
+│   │   │   ├── layout.tsx                       # ROOT layout #1: <html>, SiteHeader, SiteFooter, JoinCtaBand, Analytics
 │   │   │   ├── page.tsx                         # /  Home (hero + 8 kartu fitur)
 │   │   │   ├── tentang/
 │   │   │   │   ├── page.tsx                     # /tentang
@@ -86,7 +87,7 @@ company-profile-atak/
 │   │   │
 │   │   └── (secure)/
 │   │       └── lapor/                           # "Lapor Penyalahgunaan" — panduan & rujukan
-│   │           ├── layout.tsx                   # header ringkas + Keluar Cepat, tanpa analytics
+│   │           ├── (layout ada di (secure)/layout.tsx = ROOT layout #2: header ringkas + Keluar Cepat, tanpa analytics)
 │   │           ├── page.tsx
 │   │           ├── keamanan-digital/page.tsx
 │   │           └── latihan/page.tsx             # penyusun draf laporan (client-only, noindex)
@@ -184,7 +185,8 @@ Semua `async`, filter `published` di layer ini, dibungkus `React.cache()`.
 
 ## 4. Keputusan Struktur
 
-- **Route group `(secure)/lapor`** — layout minimal tanpa analytics, nonce CSP, Keluar Cepat.
+- **Route group `(secure)/lapor`** — **root layout terpisah** (ADR-010) tanpa analytics, nonce CSP, Keluar Cepat. Karena root layout berbeda, navigasi masuk/keluar `/lapor` selalu full page load.
+- **Repository layer**: `lib/content/load.ts` (parse Zod + integritas, murni) → `store.ts` (cache, `server-only`) → `index.ts` (getter publik). Tipe di `src/types` diturunkan dari skema Zod (`z.infer`).
 - **`components/brand/`** (baru) — satu-satunya tempat aset & aturan visual brand (logo, motif). Mencegah logo dipakai tanpa aturan clear space/ukuran minimum.
 - **`public/brand/`** hanya berisi **file resmi** dari Brand Guardian (sesuai aturan "gunakan aset resmi, dilarang memodifikasi logo").
 - **Satu koleksi konten, banyak section** — `Content.section` memetakan ke `/artikel`, `/data-insight`, `/media/siaran-pers`; `ContentExplorer` dipakai ulang dengan preset berbeda.

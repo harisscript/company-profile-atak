@@ -1,0 +1,61 @@
+import { Hero } from "@/components/sections/hero";
+import {
+  Approach,
+  CoreMessageBand,
+  FeatureCardGrid,
+  ProofPrograms,
+  WhyNow,
+} from "@/components/sections/home-sections";
+import { JsonLd } from "@/components/shared/json-ld";
+import {
+  getContextStats,
+  getFeatureCards,
+  getOrganization,
+  getPrograms,
+  getSiteSettings,
+} from "@/lib/content";
+import { SITE_URL } from "@/lib/site";
+
+/** Home — struktur mengikuti docs/planning/03-sitemap-spesifikasi-halaman.md §2 (Fase 1: inti) */
+export default async function HomePage() {
+  const [site, cards, org, programs, stats] = await Promise.all([
+    getSiteSettings(),
+    getFeatureCards(),
+    getOrganization(),
+    getPrograms(),
+    getContextStats(),
+  ]);
+
+  return (
+    <>
+      <Hero hero={site.hero} />
+      <FeatureCardGrid cards={cards} />
+      <CoreMessageBand message={org.brandCore.coreMessage} />
+      <WhyNow org={org} stats={stats} />
+      <ProofPrograms programs={programs} />
+      <Approach org={org} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "NGO",
+          name: "ATTACK",
+          alternateName: org.acronymExpansion,
+          legalName: org.legalName,
+          url: SITE_URL,
+          logo: `${SITE_URL}/brand/logo-symbol-full-color.svg`,
+          slogan: org.brandCore.coreMessage,
+          description: org.brandCore.positioningStatement,
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: org.address.street,
+            addressLocality: org.address.city,
+            addressRegion: org.address.province,
+            postalCode: org.address.postalCode,
+            addressCountry: "ID",
+          },
+          sameAs: site.social.map((s) => s.url),
+        }}
+      />
+    </>
+  );
+}

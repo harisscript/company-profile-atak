@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" role="img" aria-label="ATTACK">
+  <!-- PLACEHOLDER — ganti dengan simbol resmi ATTACK -->
+  <rect width="80" height="80" rx="16" fill="#0A1426"/>
+  <path d="M12 14 L40 8 L68 14 L68 38 C68 56 54 66 40 72 C26 66 12 56 12 38 Z" fill="none" stroke="#F5B400" stroke-width="4"/>
+  <path d="M25 60 L40 22 L55 60" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M22 62 L62 24" stroke="#E3121B" stroke-width="6" stroke-linecap="round"/>
+</svg>

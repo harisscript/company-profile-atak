@@ -1,0 +1,26 @@
+# Override development: hot reload dengan bind mount. Docker dev bersifat opsional — `npm run dev` juga boleh.
+# docker compose -f compose.yaml -f compose.dev.yaml up            (app saja, http://localhost:3000)
+# docker compose -f compose.yaml -f compose.dev.yaml --profile proxy up   (+ nginx, uji header & aturan /lapor)
+services:
+  app:
+    build: !reset null
+    image: node:24-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm run dev -- --hostname 0.0.0.0"
+    read_only: false
+    environment:
+      NODE_ENV: development
+      NEXT_TELEMETRY_DISABLED: "1"
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./:/app
+      - /app/node_modules
+      - /app/.next
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 10s
+      start_period: 60s
+
+  nginx:
+    profiles: ["proxy"]

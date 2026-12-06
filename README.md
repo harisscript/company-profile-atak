@@ -6,7 +6,20 @@ Website company profile **ATTACK (Aksi Talenta Anti Korupsi)** — gerakan eduka
 
 ## Status
 
-Tahap perencanaan selesai (blueprint v1.2). Pengembangan Fase 1 (fondasi teknis) sedang berjalan.
+Blueprint v1.2 selesai. **Fase 1 (fondasi teknis)** sudah dibangun: design system brand, skema data + validasi, repository layer, layout `(site)` & `(secure)`, Home awal, security headers + CSP nonce `/lapor`, Docker & CI.
+
+## Menjalankan
+
+```bash
+npm install
+npm run dev            # http://localhost:3000
+npm run check          # lint + typecheck + validate:content + test
+npm run build && npm start
+```
+
+Docker (opsional): `docker compose -f compose.yaml -f compose.dev.yaml up`.
+
+Konten situs ada di `src/data/` (tanpa CMS) dan hanya diakses lewat `src/lib/content` — lihat [ADR-003](./docs/planning/README.md).
 
 ## Dokumentasi
 
