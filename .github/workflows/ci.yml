@@ -29,6 +29,14 @@ jobs:
       - run: npm run validate:content
       - run: npm test
       - run: npm run build
+      - name: Audit privasi /lapor & Cek Integritas (e2e, Chrome bawaan runner)
+        run: |
+          PORT=3123 npm start &
+          for i in $(seq 1 60); do curl -sf http://localhost:3123/api/health && break; sleep 1; done
+          npm run test:e2e
+        env:
+          BASE_URL: http://localhost:3123
+          CHROME_PATH: /usr/bin/google-chrome
       - run: npm audit --audit-level=high --omit=dev
 
   image:

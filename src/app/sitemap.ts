@@ -4,7 +4,7 @@ import { SITE_URL } from "@/lib/site";
 
 /**
  * Sitemap dinamis dari repository layer (dokumen 05 §4.2).
- * Hanya halaman yang sudah dibangun; tambahkan /cek-integritas-pemimpin di Fase 4.
+ * /lapor/latihan sengaja tidak dicantumkan (noindex).
  */
 const STATIC: { path: string; priority: number; freq: "weekly" | "monthly" | "yearly" }[] = [
   { path: "/", priority: 1, freq: "weekly" },
@@ -22,7 +22,9 @@ const STATIC: { path: string; priority: number; freq: "weekly" | "monthly" | "ye
   { path: "/gabung", priority: 0.8, freq: "monthly" },
   { path: "/kontak", priority: 0.5, freq: "yearly" },
   { path: "/kebijakan-privasi", priority: 0.3, freq: "yearly" },
+  { path: "/cek-integritas-pemimpin", priority: 0.9, freq: "monthly" },
   { path: "/lapor", priority: 0.6, freq: "monthly" },
+  { path: "/lapor/keamanan-digital", priority: 0.5, freq: "yearly" },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

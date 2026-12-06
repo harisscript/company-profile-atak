@@ -12,6 +12,9 @@ import {
 import { events, programs } from "@/data/programs";
 import * as col from "@/data/collections";
 import { mediaKit } from "@/data/media-kit";
+import { checklistCriteria, checklistIndicators } from "@/data/checklist";
+import { faqs } from "@/data/faq";
+import { officialChannels } from "@/data/official-channels";
 import { checkIntegrity } from "./integrity";
 
 /**
@@ -54,7 +57,7 @@ export function loadStore() {
     contents: parse("contents", z.array(s.contentSchema), col.contents),
     campaigns: parse("campaigns", z.array(s.campaignSchema), col.campaigns),
     partners: parse("partners", z.array(s.partnerSchema), col.partners),
-    faqs: parse("faqs", z.array(s.faqItemSchema), col.faqs),
+    faqs: parse("faqs", z.array(s.faqItemSchema), faqs),
     policies: parse("policies", z.array(s.policyDocumentSchema), col.policies),
     governanceCommitments: parse(
       "governanceCommitments",
@@ -69,19 +72,15 @@ export function loadStore() {
     checklistIndicators: parse(
       "checklistIndicators",
       z.array(s.checklistIndicatorSchema),
-      col.checklistIndicators,
+      checklistIndicators,
     ),
     checklistCriteria: parse(
       "checklistCriteria",
       z.array(s.checklistCriterionSchema),
-      col.checklistCriteria,
+      checklistCriteria,
     ),
     mediaKit: parse("mediaKit", s.mediaKitSchema, mediaKit),
-    officialChannels: parse(
-      "officialChannels",
-      z.array(s.officialChannelSchema),
-      col.officialChannels,
-    ),
+    officialChannels: parse("officialChannels", z.array(s.officialChannelSchema), officialChannels),
   };
 
   const report = checkIntegrity(store);

@@ -169,3 +169,16 @@
     background-size: 18px 18px;
   }
 }
+
+/* Cetak (mis. hasil Cek Integritas Pemimpin): sembunyikan navigasi & tombol */
+@media print {
+  header,
+  footer,
+  [data-print-hide],
+  section[aria-labelledby="cta-gabung"] {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
