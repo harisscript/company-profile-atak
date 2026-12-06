@@ -1,6 +1,8 @@
 import "server-only";
 import { cache } from "react";
 import type {
+  BoardMemberView,
+  BoardType,
   ContentQuery,
   ContentSection,
   ContentSummary,
@@ -10,6 +12,7 @@ import type {
   Paginated,
   ProgramSlug,
 } from "@/types";
+import { isEventPast } from "@/lib/events";
 import { getStore } from "./store";
 
 /**
@@ -44,17 +47,36 @@ export const getProgramBySlug = cache(
   async (slug: ProgramSlug) => published(getStore().programs).find((p) => p.slug === slug) ?? null,
 );
 
+/** Anggota organ aktif (periode belum berakhir) yang sudah memberi consent, terurut rank */
+export const getBoard = cache(async (board: BoardType): Promise<BoardMemberView[]> => {
+  const { people, boardMemberships } = getStore();
+  const today = new Date().toISOString().slice(0, 10);
+  return published(boardMemberships)
+    .filter((m) => m.board === board && (!m.periodEnd || m.periodEnd >= today))
+    .sort((a, b) => Number(b.isChair) - Number(a.isChair) || a.rank - b.rank)
+    .flatMap((membership) => {
+      const person = published(people).find((p) => p.id === membership.personId);
+      return person?.consent.granted ? [{ person, membership }] : [];
+    });
+});
+
+export const getSpokespersons = cache(async () =>
+  published(getStore().people).filter((p) => p.spokesperson && p.consent.granted),
+);
+
+export const getEventBySlug = cache(
+  async (slug: string) => published(getStore().events).find((e) => e.slug === slug) ?? null,
+);
+
+export const getEventSlugs = cache(async () => published(getStore().events).map((e) => e.slug));
+
 export const getEvents = cache(
   async (opts: { when?: "upcoming" | "past"; programId?: string; campaignId?: string } = {}) => {
     const now = Date.now();
     return published(getStore().events)
       .filter((e) => !opts.programId || e.programId === opts.programId)
       .filter((e) => !opts.campaignId || e.campaignId === opts.campaignId)
-      .filter((e) => {
-        if (!opts.when) return true;
-        const end = new Date(e.endAt ?? e.startAt).getTime();
-        return opts.when === "upcoming" ? end >= now : end < now;
-      })
+      .filter((e) => !opts.when || isEventPast(e, now) === (opts.when === "past"))
       .sort((a, b) =>
         opts.when === "past"
           ? b.startAt.localeCompare(a.startAt)

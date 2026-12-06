@@ -43,6 +43,8 @@ export const organization: Organization = {
     differentiation:
       "ATTACK tidak sekadar anti-korupsi, tetapi menaikkan standar publik terhadap integritas kepemimpinan.",
     closingLine: "Tegas dalam nilai, jernih dalam narasi, dan nyata dalam program.",
+    closingStatement:
+      "ATTACK bukan sekadar nama gerakan. ATTACK adalah ajakan untuk menaikkan standar integritas publik. Ajakan untuk tidak lagi permisif terhadap korupsi. Ajakan untuk menilai pemimpin bukan hanya dari popularitas, tetapi dari akuntabilitas, rekam jejak, komitmen, dan keberpihakan pada rakyat. Karena integritas bukan jargon. Integritas adalah standar kepemimpinan publik.",
   },
   strategicRoles: [
     {

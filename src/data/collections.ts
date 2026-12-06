@@ -25,7 +25,16 @@ export const campaigns: Campaign[] = [];
 export const partners: Partner[] = [];
 export const faqs: FaqItem[] = [];
 export const policies: PolicyDocument[] = [];
-export const governanceCommitments: GovernanceCommitment[] = [];
+/** Hanya komitmen yang SUDAH terjadi/disepakati. Komitmen lain ditambahkan oleh pengurus (dokumen 06 §4.5). */
+export const governanceCommitments: GovernanceCommitment[] = [
+  {
+    id: "commitment-nib",
+    title: "Terdaftar melalui sistem OSS (NIB terbit)",
+    description: "Nomor Induk Berusaha 1206260077888 diterbitkan pada 12 Juni 2026.",
+    status: "done",
+    order: 1,
+  },
+];
 export const financialReports: FinancialReport[] = [];
 
 /** KONFIRMASI: set indikator final KALEIDOSKOP (dokumen 00 §7). Diisi di Fase 4. */

@@ -24,6 +24,8 @@ export const brandCoreSchema = z.object({
   mainStrategy: z.string(),
   differentiation: z.string(),
   closingLine: z.string(),
+  /** Rumusan penutup resmi (Standar Materi Komunikasi) */
+  closingStatement: z.string(),
 });
 
 export const strategicRoleKey = z.enum([
