@@ -3,6 +3,7 @@ import {
   address,
   baseDocument,
   dataSource,
+  fileAsset,
   isoDate,
   mediaAsset,
   richText,
@@ -12,6 +13,27 @@ import {
 /** docs/planning/02-skema-data.md §3 */
 
 const ctaLink = z.object({ label: z.string(), href: z.string().startsWith("/") });
+
+/**
+ * Donasi sukarela via QRIS statis (tampil di /gabung#donasi). Hanya gambar + teks verifikasi:
+ * tanpa payment gateway, form, atau data donatur. Isi QR dicocokkan dengan merchantName & nmid
+ * oleh tests/unit/qris.test.ts agar gambar tidak bisa tertukar diam-diam.
+ */
+export const donationSchema = z
+  .object({
+    /** "preparing" → tampil empty state (mis. menunggu izin/konfirmasi) */
+    status: z.enum(["active", "preparing"]),
+    merchantName: z.string().min(1),
+    /** National Merchant ID QRIS */
+    nmid: z.string().regex(/^ID\d{10,15}$/),
+    issuer: z.string().min(1),
+    purpose: z.string().min(1),
+    qris: mediaAsset.optional(),
+    download: fileAsset.optional(),
+  })
+  .refine((d) => d.status !== "active" || (d.qris && d.download), {
+    message: "donasi aktif wajib punya gambar & berkas unduhan QRIS",
+  });
 
 export const siteSettingsSchema = baseDocument("siteSettings").extend({
   siteName: z.literal("ATTACK"),
@@ -42,6 +64,7 @@ export const siteSettingsSchema = baseDocument("siteSettings").extend({
   social: z.array(socialLink),
   hashtags: z.array(z.string().startsWith("#")),
   quickExitUrl: z.url({ protocol: /^https$/ }),
+  donation: donationSchema,
 });
 
 export const navItemSchema = z.object({

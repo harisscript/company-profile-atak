@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IconCircle } from "@/components/brand/icon";
+import { DonationSection } from "@/components/features/organisasi/donation-section";
 import { CtaButton } from "@/components/features/program/external-form-button";
 import { PageHeader } from "@/components/shared/page-header";
 import { Section } from "@/components/shared/section";
+import { getSiteSettings } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import type { ExternalFormId } from "@/types";
 
 export const metadata: Metadata = buildMetadata({
   title: "Gabung Gerakan",
   description:
-    "Bergabung dengan ATTACK sebagai relawan, peserta Integrity Class, mitra edukasi, media partner, atau mitra strategis.",
+    "Bergabung dengan ATTACK sebagai relawan, peserta Integrity Class, mitra edukasi, media partner, atau mitra strategis — atau dukung lewat donasi sukarela.",
   path: "/gabung",
 });
 
@@ -76,7 +78,8 @@ const PATHS: {
 ];
 
 /** docs/planning/03-sitemap-spesifikasi-halaman.md §11 */
-export default function GabungPage() {
+export default async function GabungPage() {
+  const site = await getSiteSettings();
   return (
     <>
       <PageHeader
@@ -108,7 +111,8 @@ export default function GabungPage() {
           ))}
         </ul>
       </Section>
-      <Section tone="muted">
+      <DonationSection donation={site.donation} />
+      <Section tone="light">
         <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
             <h2 className="text-2xl font-extrabold">Ikuti kabar terbaru</h2>

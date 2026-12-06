@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ExternalLink, MapPin, Clock, Mail } from "lucide-react";
+import { DONATION_ANCHOR } from "@/components/features/organisasi/donation-section";
 import { CtaButton } from "@/components/features/program/external-form-button";
 import { JsonLd } from "@/components/shared/json-ld";
 import { PageHeader } from "@/components/shared/page-header";
@@ -98,6 +99,15 @@ export default async function KontakPage() {
             <CtaButton label="Ajukan Kolaborasi" formId="collaboration" />
             <CtaButton label="Permintaan Wawancara" formId="media-inquiry" variant="secondary" />
             <CtaButton label="Hubungi Tim Kemitraan" formId="partnership" variant="secondary" />
+            <p className="border-t border-neutral-200 pt-4 text-sm text-neutral-800">
+              Ingin mendukung lewat donasi?{" "}
+              <Link
+                href={`/gabung#${DONATION_ANCHOR}`}
+                className="font-semibold text-red-700 underline"
+              >
+                Lihat cara donasi resmi
+              </Link>
+            </p>
           </div>
         </div>
       </Section>

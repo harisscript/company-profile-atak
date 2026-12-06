@@ -54,6 +54,28 @@ export const siteSettings: SiteSettings = {
   social: [],
   hashtags: ["#ATTACK", "#IntegritasUntukIndonesia"],
   quickExitUrl: "https://www.google.com/search?q=cuaca+hari+ini",
+  // QRIS dari ATTACK (docs/referensi). Ganti gambar: node scripts/build-qris-asset.mjs.
+  // KONFIRMASI: izin pengumpulan dana publik & kebijakan penerimaan dana (review legal).
+  donation: {
+    status: "active",
+    merchantName: "AKSI TALENTA ANTI KORUPSI",
+    nmid: "ID1026540540428",
+    issuer: "Bank Syariah Indonesia (BSI)",
+    purpose:
+      "Donasi membantu membiayai kegiatan edukasi publik ATTACK yang akan berjalan — kelas, kampanye, dan diskusi publik tentang integritas.",
+    qris: {
+      src: "/donasi/qris-attack.png",
+      alt: "QRIS donasi Aksi Talenta Anti Korupsi, NMID ID1026540540428",
+      width: 1200,
+      height: 1692,
+    },
+    download: {
+      url: "/donasi/qris-attack.png",
+      fileName: "QRIS-Donasi-ATTACK.png",
+      mimeType: "image/png",
+      sizeBytes: 162079,
+    },
+  },
 };
 
 export const navigation: NavItem[] = [

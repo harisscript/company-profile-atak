@@ -18,6 +18,7 @@ export type SeoFields = z.infer<typeof s.seoFields>;
 
 // site
 export type SiteSettings = z.infer<typeof s.siteSettingsSchema>;
+export type Donation = z.infer<typeof s.donationSchema>;
 export type NavItem = z.infer<typeof s.navItemSchema>;
 export type FeatureCard = z.infer<typeof s.featureCardSchema>;
 export type ExternalFormId = z.infer<typeof s.externalFormId>;
