@@ -40,7 +40,7 @@ jobs:
       SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/opt/attack-web' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Validasi konfigurasi environment
         run: |
