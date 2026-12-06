@@ -1,5 +1,7 @@
 # Dokumen referensi internal ATTACK (besar & memuat data legal) — tidak dipublikasi
 docs/referensi/
+# Feedback & kebutuhan data owner/user (dokumen kerja internal) — tidak dipublikasi
+docs/feedback/
 
 # Dependencies
 node_modules/
