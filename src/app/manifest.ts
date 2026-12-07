@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "ATTACK — Aksi Talenta Anti Korupsi",
     short_name: "ATTACK",
     description:
-      "Gerakan edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi.",
+      "Wadah aktivitas edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi.",
     lang: "id",
     dir: "ltr",
     start_url: asset("/"),

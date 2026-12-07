@@ -1,6 +1,6 @@
 # 05 — Strategi Keamanan, Privasi & SEO
 
-> Organisasi anti-korupsi yang beranggotakan Aparatur Negara adalah target bernilai tinggi: defacement, situs/akun tiruan, disinformasi yang mencatut nama lembaga, dan upaya mempolitisasi gerakan. Strategi berikut mengasumsikan **lawan yang termotivasi**.
+> Organisasi anti-korupsi yang beranggotakan Aparatur Negara adalah target bernilai tinggi: defacement, situs/akun tiruan, disinformasi yang mencatut nama lembaga, dan upaya mempolitisasi aktivitas ATTACK. Strategi berikut mengasumsikan **lawan yang termotivasi**.
 
 ---
 
@@ -38,7 +38,7 @@
 | `X-DNS-Prefetch-Control`       | `off`                                                                                                  | Hindari DNS lookup bocor untuk link eksternal                                 |
 | `Content-Security-Policy`      | lihat 2.2                                                                                              |                                                                               |
 
-Konfigurasi tambahan: `poweredByHeader: false`, `images.remotePatterns: []`, `productionBrowserSourceMaps: false`, `output: 'standalone'` (dokumen 07), `redirects()` untuk URL kampanye & tautan lama (`/gabung-gerakan`, `/cek`, `/kelas`, `/manifesto`, `/cara-melapor`, `/publikasi`).
+Konfigurasi tambahan: `poweredByHeader: false`, `images.remotePatterns: []`, `productionBrowserSourceMaps: false`, `output: 'standalone'` (dokumen 07), `redirects()` untuk URL kampanye & tautan lama (`/gabung-aktivitas`, tautan lama `/gabung-gerakan`, `/cek`, `/kelas`, `/manifesto`, `/cara-melapor`, `/publikasi`).
 
 **Sketsa struktur (bukan implementasi final):**
 
@@ -74,7 +74,8 @@ export default {
   },
   async redirects() {
     return [
-      { source: "/gabung-gerakan", destination: "/gabung", permanent: false },
+      { source: "/gabung-aktivitas", destination: "/gabung", permanent: false },
+      { source: "/gabung-gerakan", destination: "/gabung", permanent: true }, // tautan lama
       { source: "/cek", destination: "/cek-integritas-pemimpin", permanent: false },
       { source: "/kelas", destination: "/program/integrity-class", permanent: false },
       { source: "/manifesto", destination: "/tentang/manifesto", permanent: true },
@@ -139,7 +140,7 @@ upgrade-insecure-requests;
 ### 3.1 Prinsip umum
 
 - **Website tidak menyimpan data pribadi pengunjung.** Tidak ada akun, database, maupun form internal di fase 1.
-- Data partisipasi (Gabung Gerakan/relawan, Integrity Class, training instansi, kolaborasi, undangan Podcast Mobile, newsletter) dikumpulkan oleh **penyedia form eksternal** (ADR-007) → konsekuensi:
+- Data partisipasi (Gabung Aktivitas/relawan, Integrity Class, training instansi, kolaborasi, undangan Podcast Mobile, newsletter) dikumpulkan oleh **penyedia form eksternal** (ADR-007) → konsekuensi:
   - Kebijakan Privasi menyebutkan penyedia, data yang diminta, tujuan, retensi, dan siapa di ATTACK yang mengakses.
   - Pilih penyedia yang memungkinkan menonaktifkan tracking/analytics form (rekomendasi: Tally) dan aktifkan 2FA pada akun form.
   - Setiap `ExternalForm.privacyNote` ditampilkan di samping tombol.

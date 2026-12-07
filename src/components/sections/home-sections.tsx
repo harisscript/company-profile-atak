@@ -186,7 +186,7 @@ export function ProofPrograms({ programs }: { programs: Program[] }) {
   );
 }
 
-/** Diferensiasi: Wisdom · Science · Spiritual (putih–navy–putih seperti deck) */
+/** Diferensiasi: Wisdom · Science · Spirit (putih–navy–putih seperti deck) */
 export function Approach({ org }: { org: Organization }) {
   return (
     <Section tone="muted" aria-labelledby="pendekatan">

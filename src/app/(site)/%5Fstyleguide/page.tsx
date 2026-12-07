@@ -124,7 +124,7 @@ export default function StyleguidePage() {
         <Block id="tombol" title="Tombol">
           <div className="flex flex-wrap items-center gap-3">
             <Button variant="brand" size="cta">
-              Gabung Gerakan
+              Gabung Aktivitas
             </Button>
             <Button variant="gold" size="cta">
               Emas

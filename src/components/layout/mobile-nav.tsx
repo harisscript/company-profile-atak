@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import type { FeatureCard } from "@/types";
 
-/** Menu mobile: 8 item berikon sesuai mockup Brand Identity + CTA Gabung Gerakan */
+/** Menu mobile: 8 item berikon sesuai mockup Brand Identity + CTA Gabung Aktivitas */
 export function MobileNav({ items }: { items: FeatureCard[] }) {
   const [open, setOpen] = useState(false);
   return (
@@ -46,7 +46,7 @@ export function MobileNav({ items }: { items: FeatureCard[] }) {
           ))}
           <Button asChild variant="brand" size="cta" className="mt-3 w-full">
             <Link href="/gabung" onClick={() => setOpen(false)}>
-              Gabung Gerakan
+              Gabung Aktivitas
             </Link>
           </Button>
         </nav>

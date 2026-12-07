@@ -7,9 +7,9 @@
 
 ## 1. Ringkasan Proyek
 
-ATTACK adalah **kumpulan Aparatur Negara yang peduli pada peningkatan integritas** untuk tata kelola yang lebih baik demi kesejahteraan rakyat. Positioning: **gerakan edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi** — *bukan* penegak hukum, *bukan* lembaga investigasi kasus, *bukan* alat kampanye politik. Strategic premise: **menyerang perilaku korupsi, bukan orang.** Detail: **[00-konteks-lembaga.md](./00-konteks-lembaga.md)**.
+ATTACK adalah **kumpulan Aparatur Negara yang peduli pada peningkatan integritas** untuk tata kelola yang lebih baik demi kesejahteraan rakyat. Positioning: **wadah aktivitas edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi** — *bukan* penegak hukum, *bukan* lembaga investigasi kasus, *bukan* alat kampanye politik. Strategic premise: **menyerang perilaku korupsi, bukan orang.** Detail: **[00-konteks-lembaga.md](./00-konteks-lembaga.md)**.
 
-Menurut Brand Identity, website adalah **pusat informasi dan gerakan digital** yang menyajikan edukasi publik, kampanye integritas, profil organisasi, serta ruang partisipasi masyarakat. Dalam roadmap 90 hari, website adalah bagian dari tahap **Build the Proof (hari 31–60)** dan harus siap sebelum peluncuran publik.
+Menurut Brand Identity, website adalah **pusat informasi dan aktivitas digital** yang menyajikan edukasi publik, kampanye integritas, profil organisasi, serta ruang partisipasi masyarakat. Dalam roadmap 90 hari, website adalah bagian dari tahap **Build the Proof (hari 31–60)** dan harus siap sebelum peluncuran publik.
 
 **Core message:** *Integritas bukan jargon, tetapi standar kepemimpinan publik.*
 **Sign-off:** *Integritas. Kepemimpinan Bersih. Indonesia Bebas Korupsi.*
@@ -18,7 +18,7 @@ Menurut Brand Identity, website adalah **pusat informasi dan gerakan digital** y
 1. **Kredibilitas sejak hari pertama** — legalitas, struktur, manifesto, dan *governance proof* untuk lembaga baru (NIB Juni 2026).
 2. **Program pembuktian** — menampilkan 3 program resmi: Integrity Class & Training, KALEIDOSKOP, Media Lab & Public Forum.
 3. **Standar menilai pemimpin** — alat *Cek Integritas Pemimpin* (checklist KALEIDOSKOP) dan konten *Data & Insight*.
-4. **Kampanye & partisipasi** — halaman kampanye publik dan CTA "Gabung Gerakan".
+4. **Kampanye & partisipasi** — halaman kampanye publik dan CTA "Gabung Aktivitas".
 5. **Media-ready** — press kit, siaran pers, daftar narasumber.
 6. **Literasi pelaporan yang aman** — menu "Lapor Penyalahgunaan" berisi panduan & rujukan ke kanal resmi negara, tanpa ATTACK menerima laporan.
 
@@ -109,10 +109,10 @@ Tanpa analytics, font CDN, embed, pixel, atau error tracker.
 Lihat dokumen 07.
 
 ### ADR-007 — Partisipasi via form eksternal
-Pendaftaran Integrity Class & Training, relawan ("Gabung Gerakan"), kemitraan, newsletter, permintaan narasumber memakai tautan form eksternal yang URL-nya terpusat di `src/data/forms.ts`.
+Pendaftaran Integrity Class & Training, relawan ("Gabung Aktivitas"), kemitraan, newsletter, permintaan narasumber memakai tautan form eksternal yang URL-nya terpusat di `src/data/forms.ts`.
 
 ### ADR-008 — Arsitektur informasi mengikuti mockup Brand Identity *(baru v1.2)*
-- **Keputusan:** Navigasi utama = Home · Tentang · Program · Artikel · Data & Insight · Kampanye · Kontak + CTA **Gabung Gerakan**; Beranda memuat 8 kartu fitur sesuai mockup. Halaman v1.1 yang tidak ada di mockup dilebur: `/publikasi` → `/artikel` + `/data-insight` + `/media`; `/edukasi` → `/cek-integritas-pemimpin` + `/artikel`; `/transparansi` & `/media` tetap ada di dropdown Tentang & footer (governance proof & press kit wajib menurut launch kit).
+- **Keputusan:** Navigasi utama = Home · Tentang · Program · Artikel · Data & Insight · Kampanye · Kontak + CTA **Gabung Aktivitas**; Beranda memuat 8 kartu fitur sesuai mockup. Halaman v1.1 yang tidak ada di mockup dilebur: `/publikasi` → `/artikel` + `/data-insight` + `/media`; `/edukasi` → `/cek-integritas-pemimpin` + `/artikel`; `/transparansi` & `/media` tetap ada di dropdown Tentang & footer (governance proof & press kit wajib menurut launch kit).
 - **Alasan:** Mockup adalah arahan visual resmi terbaru; konsistensi antara deck, media sosial, dan website.
 
 ### ADR-009 — Integrity Pledge ke backlog *(baru v1.2)*

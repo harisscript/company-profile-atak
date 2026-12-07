@@ -6,7 +6,7 @@ import { getFeatureCards, getNavigation } from "@/lib/content";
 import { DesktopNav } from "./desktop-nav";
 import { MobileNav } from "./mobile-nav";
 
-/** Header sesuai mockup: logo · Home · Tentang · Program · Artikel · Data & Insight · Kampanye · Kontak · [Gabung Gerakan] */
+/** Header sesuai mockup: logo · Home · Tentang · Program · Artikel · Data & Insight · Kampanye · Kontak · [Gabung Aktivitas] */
 export async function SiteHeader() {
   const [nav, cards] = await Promise.all([getNavigation("header"), getFeatureCards()]);
   const cta = nav.find((n) => n.isCta);

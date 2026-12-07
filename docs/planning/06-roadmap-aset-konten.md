@@ -64,7 +64,7 @@ gantt
 | 1.3 | `components/brand/`: `<Logo>` (versi, lockup, clear space, min 120px), `KvArrow`, `DotPattern`, `IconCircle`, `Eyebrow` | 04 §2, §4 |
 | 1.4 | `src/types`, Zod, `lib/content`, `integrity.ts` (guardrail, consent, sumber data, approval) | 02 |
 | 1.5 | `src/data` diisi dari dokumen 00 (brand core, nilai, peran, guardrail, program) + dummy untuk konten lain | 00, 02 |
-| 1.6 | Layout `(site)` & `(secure)`: header (nav mockup + Gabung Gerakan), mobile nav 8 item, footer sign-off, JoinCtaBand | 03 §1 |
+| 1.6 | Layout `(site)` & `(secure)`: header (nav mockup + Gabung Aktivitas), mobile nav 8 item, footer sign-off, JoinCtaBand | 03 §1 |
 | 1.7 | Security headers, redirects | 05 |
 | 1.8 | `lib/seo.ts`, root metadata, `JsonLd`, `SourceNote` | 05 |
 | 1.9 | CI (lint, typecheck, validate:content, test, build) + Dockerfile & compose dev + `/api/health` + Trivy | 07 |
@@ -76,7 +76,7 @@ gantt
 | # | Halaman |
 |---|---|
 | 2.1 | **Home**: hero, 8 kartu fitur, bar statistik (kondisional), core message band, why now, 3 program, approach, kampanye aktif, kegiatan, konten terbaru, CTA |
-| 2.2 | `/tentang` (brand core, 3 peran, batas diferensiasi, nilai, Wisdom-Science-Spiritual, guardrail, makna logo), `/tentang/manifesto` (+ video profil), `/tentang/struktur` (+ narasumber), `/tentang/legalitas` |
+| 2.2 | `/tentang` (brand core, 3 peran, batas diferensiasi, nilai, Wisdom-Science-Spirit, guardrail, makna logo), `/tentang/manifesto` (+ video profil), `/tentang/struktur` (+ narasumber), `/tentang/legalitas` |
 | 2.3 | `/transparansi` (governance proof, kebijakan, independensi pendanaan) |
 | 2.4 | `/program` + 3 detail (Integrity Class & Training, KALEIDOSKOP, Media Lab & Public Forum incl. Podcast Mobile) + `/kegiatan` |
 | 2.5 | `/gabung`, `/kontak`, `/kebijakan-privasi`, 404, error |

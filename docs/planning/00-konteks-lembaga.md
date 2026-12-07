@@ -37,7 +37,7 @@ Implikasi: lembaga **baru (2026)** → website menonjolkan *governance proof* da
 |---|---|---|
 | **Strategic premise** | *Menyerang perilaku korupsi, bukan orang.* | Strategy |
 | **Pernyataan identitas** | ATTACK adalah kumpulan Aparatur Negara yang peduli pada peningkatan integritas untuk tata kelola yang lebih baik demi tercapainya kesejahteraan rakyat. | Strategy, Standar Materi |
-| **Positioning statement** | ATTACK adalah gerakan edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi. | Identity |
+| **Positioning statement** | ATTACK adalah wadah aktivitas edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi. | Identity |
 | **Purpose** | Menguatkan literasi publik tentang integritas kepemimpinan dan anti-korupsi agar masyarakat memiliki standar menilai pemimpin. | Strategy, Identity |
 | **Vision** | Mendorong lahirnya standar kepemimpinan publik yang bersih, akuntabel, dan berpihak pada rakyat. | Identity (menggantikan versi Framework) |
 | **Mission** | (1) Edukasi publik · (2) Alat bantu membaca integritas pemimpin · (3) Kampanye nilai yang non-partisan · (4) Kolaborasi dengan media/akademisi/komunitas · (5) Pembentukan budaya anti-korupsi | Identity |
@@ -111,12 +111,12 @@ Batasan komunikasi dari Standar Materi tetap berlaku (tidak menyerang personal, 
 | Tone of voice | Tegas tanpa kasar · Kritis tanpa bising · Edukatif tanpa menggurui · Berani tanpa kehilangan kredibilitas · Populer tanpa kehilangan bobot |
 | Energi brand | Terasa menyerang budaya korupsi, namun tetap beradab, kredibel, inklusif, dan edukatif |
 
-### Diferensiasi 3 pilar: Wisdom · Science · Spiritual
+### Diferensiasi 3 pilar: Wisdom · Science · Spirit
 | Pilar | Makna | Wujud |
 |---|---|---|
 | **Wisdom** — Kebijaksanaan | Nilai moral, keteladanan, orientasi kesejahteraan rakyat | Profil teladan, narasi nilai |
 | **Science** — Ilmu & Pengetahuan | Indikator, data, riset ringan, checklist, dan e-learning | Data & Insight, KALEIDOSKOP, e-learning |
-| **Spiritual** — Ketuhanan | Kesadaran etik, tanggung jawab, dan akhlak kepemimpinan | Konten etika, forum tokoh agama |
+| **Spirit** — Transendental | Kesadaran etik, tanggung jawab, dan akhlak kepemimpinan | Konten etika, forum tokoh agama |
 
 ---
 
@@ -187,9 +187,9 @@ Data kontekstual (Framework): CPI Indonesia 2025 **34/100**, peringkat **109/182
 - Visual harus menyampaikan **keberanian dan kredibilitas, bukan kemarahan atau kebencian**.
 
 ### 8.5 Mockup website (Identity hal. 18)
-- **Navigasi:** Home · Tentang · Program · Artikel · Data & Insight · Kampanye · Kontak · **[Gabung Gerakan]**.
-- **Hero:** "INTEGRITAS DIMULAI DARI **DIRI KITA**" + "Gerakan edukasi publik untuk kepemimpinan bersih dan Indonesia bebas korupsi." CTA **Gabung Gerakan** (merah) + **Pelajari Lebih Lanjut** (outline). Latar navy + siluet kota + panah merah-emas.
-- **8 kartu fitur:** Tentang ATTACK · Program & Kegiatan · Artikel/Insight · Cek Integritas Pemimpin · Lapor Penyalahgunaan · Kampanye Publik · Media & Publikasi · Kontak/Gabung Gerakan.
+- **Navigasi:** Home · Tentang · Program · Artikel · Data & Insight · Kampanye · Kontak · **[Gabung Aktivitas]**.
+- **Hero:** "INTEGRITAS DIMULAI DARI **DIRI KITA**" + "Wadah aktivitas edukasi publik untuk kepemimpinan bersih dan Indonesia bebas korupsi." CTA **Gabung Aktivitas** (merah) + **Pelajari Lebih Lanjut** (outline). Latar navy + siluet kota + panah merah-emas.
+- **8 kartu fitur:** Tentang ATTACK · Program & Kegiatan · Artikel/Insight · Cek Integritas Pemimpin · Lapor Penyalahgunaan · Kampanye Publik · Media & Publikasi · Kontak/Gabung Aktivitas.
 - **Bar statistik:** komunitas aktif, program & kegiatan, artikel & insight, provinsi terjangkau — angka di mockup (100K+, 250+, 1.200+, 34) adalah **placeholder** dan tidak boleh dipublikasi tanpa data riil.
 - **Fitur utama:** navigasi jelas, CTA kuat, integrasi media sosial, ~~formulir pelaporan online~~ (diganti panduan & rujukan), responsif, profesional & konsisten.
 - **Prinsip desain website:** mudah dibaca & informatif, kredibel & terpercaya, terstruktur & intuitif, modern & konsisten dengan brand, partisipatif & menggerakkan.

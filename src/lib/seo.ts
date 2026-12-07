@@ -4,7 +4,7 @@ import { IS_PAGES_PREVIEW, SITE_URL } from "./site";
 const SITE_NAME = "ATTACK";
 const DEFAULT_TITLE = "ATTACK — Integritas bukan jargon, tetapi standar kepemimpinan publik";
 const DEFAULT_DESCRIPTION =
-  "ATTACK (Aksi Talenta Anti Korupsi) adalah gerakan edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi.";
+  "ATTACK (Aksi Talenta Anti Korupsi) adalah wadah aktivitas edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi.";
 
 /** OG image default (src/app/og.png/route.tsx) — ukuran sama dengan OG_SIZE di src/lib/og.tsx */
 const DEFAULT_OG_IMAGE = {

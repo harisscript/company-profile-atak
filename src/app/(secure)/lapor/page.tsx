@@ -42,7 +42,7 @@ export default async function LaporPage() {
         <div role="note" className="rounded-lg border border-navy/20 bg-neutral-50 p-4">
           <p className="font-bold">Peran ATTACK</p>
           <p className="text-neutral-800">
-            ATTACK adalah gerakan edukasi, bukan lembaga penegak hukum atau investigasi kasus. Kami{" "}
+            ATTACK adalah wadah aktivitas edukasi, bukan lembaga penegak hukum atau investigasi kasus. Kami{" "}
             <strong>tidak menerima laporan</strong>. Halaman ini membantu Anda melapor dengan aman
             ke lembaga yang berwenang.
           </p>

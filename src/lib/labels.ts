@@ -91,7 +91,7 @@ export const CONTENT_CATEGORY_LABEL: Record<ContentCategory, string> = {
 export const CONTENT_THEME_LABEL: Record<ContentTheme, string> = {
   wisdom: "Wisdom",
   science: "Science",
-  spiritual: "Spiritual",
+  spiritual: "Spirit",
   korupsi_merusak_masa_depan: "Korupsi merusak masa depan",
   integritas_menyelamatkan_layanan: "Integritas menyelamatkan pelayanan publik",
   warga_berhak_menuntut: "Warga berhak menuntut pemimpin bersih",

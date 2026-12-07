@@ -74,7 +74,7 @@ export async function SiteFooter() {
           <ul className="space-y-2 text-sm">
             <li>
               <Link href="/gabung" className="font-semibold text-white hover:text-gold">
-                Gabung Gerakan
+                Gabung Aktivitas
               </Link>
             </li>
             {actionLinks.map((l) => (

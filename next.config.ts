@@ -99,7 +99,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/gabung-gerakan", destination: "/gabung", permanent: false },
+      { source: "/gabung-aktivitas", destination: "/gabung", permanent: false },
+      // Tautan lama (sebelum istilah "Gerakan" → "Aktivitas"); tetap dilayani agar materi cetak/sosial lama tidak rusak.
+      { source: "/gabung-gerakan", destination: "/gabung", permanent: true },
       { source: "/cek", destination: "/cek-integritas-pemimpin", permanent: false },
       { source: "/kelas", destination: "/program/integrity-class", permanent: false },
       { source: "/manifesto", destination: "/tentang/manifesto", permanent: true },

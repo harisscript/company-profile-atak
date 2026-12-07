@@ -9,7 +9,7 @@ import type { MediaKit } from "@/types";
  */
 export const mediaKit: MediaKit = {
   boilerplate:
-    "ATTACK (Aksi Talenta Anti Korupsi) adalah kumpulan Aparatur Negara yang peduli pada peningkatan integritas untuk tata kelola yang lebih baik demi tercapainya kesejahteraan rakyat. ATTACK adalah gerakan edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi, yang bertujuan menguatkan literasi publik agar masyarakat memiliki standar dalam menilai pemimpin. ATTACK bukan lembaga penegak hukum, bukan lembaga investigasi kasus, dan bukan alat kampanye politik.",
+    "ATTACK (Aksi Talenta Anti Korupsi) adalah kumpulan Aparatur Negara yang peduli pada peningkatan integritas untuk tata kelola yang lebih baik demi tercapainya kesejahteraan rakyat. ATTACK adalah wadah aktivitas edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi, yang bertujuan menguatkan literasi publik agar masyarakat memiliki standar dalam menilai pemimpin. ATTACK bukan lembaga penegak hukum, bukan lembaga investigasi kasus, dan bukan alat kampanye politik.",
   logos: [],
   logoRulesSummary: [
     "Gunakan hanya file logo resmi; jangan mengetik ulang wordmark.",

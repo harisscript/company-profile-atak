@@ -23,7 +23,7 @@ export const organization: Organization = {
     identityStatement:
       "ATTACK adalah kumpulan Aparatur Negara yang peduli pada peningkatan integritas untuk tata kelola yang lebih baik demi tercapainya kesejahteraan rakyat.",
     positioningStatement:
-      "ATTACK adalah gerakan edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi.",
+      "ATTACK adalah wadah aktivitas edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi.",
     purpose:
       "Menguatkan literasi publik tentang integritas kepemimpinan dan anti-korupsi agar masyarakat memiliki standar menilai pemimpin.",
     vision:
@@ -44,7 +44,7 @@ export const organization: Organization = {
       "ATTACK tidak sekadar anti-korupsi, tetapi menaikkan standar publik terhadap integritas kepemimpinan.",
     closingLine: "Tegas dalam nilai, jernih dalam narasi, dan nyata dalam program.",
     closingStatement:
-      "ATTACK bukan sekadar nama gerakan. ATTACK adalah ajakan untuk menaikkan standar integritas publik. Ajakan untuk tidak lagi permisif terhadap korupsi. Ajakan untuk menilai pemimpin bukan hanya dari popularitas, tetapi dari akuntabilitas, rekam jejak, komitmen, dan keberpihakan pada rakyat. Karena integritas bukan jargon. Integritas adalah standar kepemimpinan publik.",
+      "ATTACK bukan sekadar nama sebuah aktivitas. ATTACK adalah ajakan untuk menaikkan standar integritas publik. Ajakan untuk tidak lagi permisif terhadap korupsi. Ajakan untuk menilai pemimpin bukan hanya dari popularitas, tetapi dari akuntabilitas, rekam jejak, komitmen, dan keberpihakan pada rakyat. Karena integritas bukan jargon. Integritas adalah standar kepemimpinan publik.",
   },
   strategicRoles: [
     {
@@ -97,8 +97,8 @@ export const organization: Organization = {
     },
     {
       key: "spiritual",
-      title: "Spiritual",
-      subtitle: "Ketuhanan",
+      title: "Spirit",
+      subtitle: "Transendental",
       description: "Kesadaran etik, tanggung jawab, dan akhlak kepemimpinan.",
       icon: "heart",
     },

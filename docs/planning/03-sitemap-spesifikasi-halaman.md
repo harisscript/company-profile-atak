@@ -43,18 +43,18 @@ flowchart TD
 
 ### Navigasi
 
-**Header (sesuai mockup):** Logo (lockup horizontal) · Home · Tentang ▾ · Program ▾ · Artikel · Data & Insight · Kampanye · Kontak · **[Gabung Gerakan ↗]** (tombol merah)
+**Header (sesuai mockup):** Logo (lockup horizontal) · Home · Tentang ▾ · Program ▾ · Artikel · Data & Insight · Kampanye · Kontak · **[Gabung Aktivitas ↗]** (tombol merah)
 
 | Dropdown  | Isi                                                                                             |
 | --------- | ----------------------------------------------------------------------------------------------- |
 | Tentang ▾ | Tentang ATTACK · Manifesto · Struktur Organisasi · Legalitas · Transparansi · Media & Publikasi |
 | Program ▾ | Semua Program · Integrity Class & Training · KALEIDOSKOP · Media Lab & Public Forum · Kegiatan  |
 
-**Mobile (sesuai mockup):** hamburger → daftar 8 item berikon (Tentang ATTACK, Program & Kegiatan, Artikel/Insight, Cek Integritas Pemimpin, Lapor Penyalahgunaan, Kampanye Publik, Media & Publikasi, Kontak/Gabung Gerakan) + tombol Gabung Gerakan.
+**Mobile (sesuai mockup):** hamburger → daftar 8 item berikon (Tentang ATTACK, Program & Kegiatan, Artikel/Insight, Cek Integritas Pemimpin, Lapor Penyalahgunaan, Kampanye Publik, Media & Publikasi, Kontak/Gabung Aktivitas) + tombol Gabung Aktivitas.
 
-**Footer:** logo + sign-off _"Integritas. Kepemimpinan Bersih. Indonesia Bebas Korupsi."_ · alamat & NIB · kolom Tentang (Profil, Manifesto, Struktur, Legalitas, Transparansi) · kolom Konten (Artikel, Data & Insight, Kampanye, Media) · kolom Aksi (Cek Integritas Pemimpin, Lapor Penyalahgunaan, Gabung Gerakan, Newsletter) · sosial (Instagram, TikTok, YouTube) · Kebijakan Privasi · "Tegas. Kredibel. Berani. Inklusif."
+**Footer:** logo + sign-off _"Integritas. Kepemimpinan Bersih. Indonesia Bebas Korupsi."_ · alamat & NIB · kolom Tentang (Profil, Manifesto, Struktur, Legalitas, Transparansi) · kolom Konten (Artikel, Data & Insight, Kampanye, Media) · kolom Aksi (Cek Integritas Pemimpin, Lapor Penyalahgunaan, Gabung Aktivitas, Newsletter) · sosial (Instagram, TikTok, YouTube) · Kebijakan Privasi · "Tegas. Kredibel. Berani. Inklusif."
 
-**Redirect kampanye:** `/gabung-gerakan` → `/gabung` · `/cek` → `/cek-integritas-pemimpin` · `/kelas` → `/program/integrity-class` · `/manifesto` → `/tentang/manifesto` · `/cara-melapor` → `/lapor` · `/publikasi` → `/data-insight` (kompatibilitas tautan lama).
+**Redirect kampanye:** `/gabung-aktivitas` → `/gabung` (tautan lama `/gabung-gerakan` → `/gabung`, permanen) · `/cek` → `/cek-integritas-pemimpin` · `/kelas` → `/program/integrity-class` · `/manifesto` → `/tentang/manifesto` · `/cara-melapor` → `/lapor` · `/publikasi` → `/data-insight` (kompatibilitas tautan lama).
 
 ### Rendering
 
@@ -75,22 +75,22 @@ Rebuild terjadwal harian (CI cron) agar status kegiatan & kampanye (aktif/selesa
 
 | #   | Section                      | Komponen          | Data                              | Catatan                                                                                                                                                                                                                                                                                                                                                                                           |
 | --- | ---------------------------- | ----------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | **Hero**                     | `Hero`            | `SiteSettings.hero`               | Latar navy `#0A1426` + siluet kota + panah merah-emas diagonal. H1: **"Integritas Dimulai dari _Diri Kita_"** ("Diri Kita" merah). Sub: "Gerakan edukasi publik untuk kepemimpinan bersih dan Indonesia bebas korupsi." CTA: **Gabung Gerakan ↗** (merah) + **Pelajari Lebih Lanjut ↗** (outline putih → `/tentang`). _(Copy dapat ditukar dengan core message bila diputuskan — dokumen 00 §10)_ |
-| 2   | **8 kartu fitur**            | `FeatureCardGrid` | `navigation.ts` (featureCards)    | Grid 4×2 desktop / 1 kolom berikon di mobile: Tentang ATTACK · Program & Kegiatan · Artikel/Insight · **Cek Integritas Pemimpin** · **Lapor Penyalahgunaan** · Kampanye Publik · Media & Publikasi · Kontak/Gabung Gerakan. Tiap kartu: ikon garis dalam lingkaran, judul kapital, 1–2 kalimat, link "Selengkapnya →"                                                                             |
+| 1   | **Hero**                     | `Hero`            | `SiteSettings.hero`               | Latar navy `#0A1426` + siluet kota + panah merah-emas diagonal. H1: **"Integritas Dimulai dari _Diri Kita_"** ("Diri Kita" merah). Sub: "Wadah aktivitas edukasi publik untuk kepemimpinan bersih dan Indonesia bebas korupsi." CTA: **Gabung Aktivitas ↗** (merah) + **Pelajari Lebih Lanjut ↗** (outline putih → `/tentang`). _(Copy dapat ditukar dengan core message bila diputuskan — dokumen 00 §10)_ |
+| 2   | **8 kartu fitur**            | `FeatureCardGrid` | `navigation.ts` (featureCards)    | Grid 4×2 desktop / 1 kolom berikon di mobile: Tentang ATTACK · Program & Kegiatan · Artikel/Insight · **Cek Integritas Pemimpin** · **Lapor Penyalahgunaan** · Kampanye Publik · Media & Publikasi · Kontak/Gabung Aktivitas. Tiap kartu: ikon garis dalam lingkaran, judul kapital, 1–2 kalimat, link "Selengkapnya →"                                                                             |
 | 3   | **Bar statistik**            | `ImpactStatsBar`  | `ParticipationStat[]`             | 4 angka (komunitas aktif, program & kegiatan, artikel & insight, provinsi terjangkau) **hanya bila data riil tersedia**, masing-masing bersumber & bertanggal. Angka mockup (100K+, 250+, 1.200+, 34) **tidak boleh** dipakai. Bila belum ada data → section diganti `CoreMessageBand`                                                                                                            |
 | 4   | Core message band            | `CoreMessageBand` | `brandCore.coreMessage`           | Band navy: **"INTEGRITAS BUKAN JARGON, TETAPI STANDAR KEPEMIMPINAN PUBLIK"**                                                                                                                                                                                                                                                                                                                      |
 | 5   | Mengapa sekarang             | `WhyNow`          | `brandChallenge`, `ContextStat[]` | Public problem → ATTACK frame → 4 dampak (layanan publik buruk, anggaran bocor, kesempatan kerja terbatas, kepercayaan turun) + CPI 34/100 dengan `SourceNote`                                                                                                                                                                                                                                    |
 | 6   | 3 program pembuktian         | `ProofPrograms`   | `getPrograms()`                   | Integrity Class & Training · **KALEIDOSKOP** (kartu merah, highlight) · Media Lab & Public Forum                                                                                                                                                                                                                                                                                                  |
-| 7   | Wisdom · Science · Spiritual | `Approach`        | `approach`                        | 3 kartu (putih–navy–putih seperti deck)                                                                                                                                                                                                                                                                                                                                                           |
+| 7   | Wisdom · Science · Spirit | `Approach`        | `approach`                        | 3 kartu (putih–navy–putih seperti deck)                                                                                                                                                                                                                                                                                                                                                           |
 | 8   | Kampanye aktif               | `ActiveCampaign`  | `getCampaigns({ active: true })`  | Key visual + headline + CTA; disembunyikan bila tidak ada                                                                                                                                                                                                                                                                                                                                         |
 | 9   | Kegiatan mendatang           | `UpcomingEvents`  | `getEvents({ when: 'upcoming' })` | Maks 3                                                                                                                                                                                                                                                                                                                                                                                            |
 | 10  | Artikel & insight terbaru    | `LatestContent`   | `getArticles` + `getInsights`     | 3 kartu campuran                                                                                                                                                                                                                                                                                                                                                                                  |
 | 11  | Mitra                        | `PartnerLogos`    | `getPartners()`                   | Hanya yang disetujui; sembunyikan bila kosong                                                                                                                                                                                                                                                                                                                                                     |
-| 12  | CTA penutup                  | `JoinCtaBand`     | `primaryCta`                      | "Tegas dalam nilai, jernih dalam narasi, nyata dalam program." + Gabung Gerakan                                                                                                                                                                                                                                                                                                                   |
+| 12  | CTA penutup                  | `JoinCtaBand`     | `primaryCta`                      | "Tegas dalam nilai, jernih dalam narasi, nyata dalam program." + Gabung Aktivitas                                                                                                                                                                                                                                                                                                                   |
 
 **AC:**
 
-- [ ] Hero, CTA Gabung Gerakan, dan minimal 4 kartu fitur terlihat tanpa scroll di 1440px; hero + CTA di 360px.
+- [ ] Hero, CTA Gabung Aktivitas, dan minimal 4 kartu fitur terlihat tanpa scroll di 1440px; hero + CTA di 360px.
 - [ ] Tidak ada angka tanpa sumber & tanggal; tidak ada angka placeholder.
 - [ ] Logo tidak lebih kecil dari 120px lebar.
 - [ ] LCP < 2.0s (hero memakai SVG/CSS, bukan foto besar).
@@ -109,7 +109,7 @@ Rebuild terjadwal harian (CI cron) agar status kegiatan & kampanye (aktif/selesa
 | 4   | **Batas diferensiasi**: 3 badge (navy/merah/emas): Bukan lembaga penegak hukum · Bukan lembaga investigasi kasus · Bukan alat kampanye politik | `positioning.isNot` |
 | 5   | Purpose · Vision · Mission (5 poin) · Brand Promise                                                                                            | `brandCore`         |
 | 6   | **Nilai inti (6)**: Integritas · Keberanian · Independensi · Akuntabilitas · Edukasi · Kolaborasi                                              | `values`            |
-| 7   | Diferensiasi: Wisdom · Science · Spiritual                                                                                                     | `approach`          |
+| 7   | Diferensiasi: Wisdom · Science · Spirit                                                                                                     | `approach`          |
 | 8   | **Komitmen non-partisan** (6 guardrail + rule of engagement)                                                                                   | `guardrails`        |
 | 9   | Makna logo (A, perisai, garis diagonal merah, panah emas)                                                                                      | `logoMeaning`       |
 | 10  | Perjalanan (pendirian, NIB Juni 2026, peluncuran)                                                                                              | `history`           |
@@ -117,7 +117,7 @@ Rebuild terjadwal harian (CI cron) agar status kegiatan & kampanye (aktif/selesa
 
 ### 3.2 `/tentang/manifesto`
 
-Manifesto pendiri (tipografi editorial, max 68ch, ≥ 18px), penanda tangan, founder bio, **video profil** (self-hosted, poster, `preload="none"`, subtitle `.vtt`), unduh PDF, CTA Gabung Gerakan. OG image khusus.
+Manifesto pendiri (tipografi editorial, max 68ch, ≥ 18px), penanda tangan, founder bio, **video profil** (self-hosted, poster, `preload="none"`, subtitle `.vtt`), unduh PDF, CTA Gabung Aktivitas. OG image khusus.
 
 ### 3.3 `/tentang/struktur`
 
@@ -171,7 +171,7 @@ Tabs Mendatang/Arsip; filter jenis (kelas, training, podcast keliling, campus to
 
 **Isi (sesuai arsitektur konten Edukasi/Quote/Checklist):** artikel edukasi, opini, explainer ("Apa itu korupsi?"), panduan praktis/checklist ("5 langkah jaga integritas sehari-hari"), **profil & biografi tokoh berintegritas** (Wisdom).
 
-- Explorer (client): pencarian Fuse.js, filter kategori, tema (Wisdom/Science/Spiritual + 4 pesan narasi), tahun, tag; sort; paginasi; state di URL (`?kategori=&tema=&q=&hal=`).
+- Explorer (client): pencarian Fuse.js, filter kategori, tema (Wisdom/Science/Spirit + 4 pesan narasi), tahun, tag; sort; paginasi; state di URL (`?kategori=&tema=&q=&hal=`).
 - Detail: kategori, judul, penulis, tanggal, waktu baca, isi + TOC, **sumber**, bagikan (Web Share API), konten terkait, CTA kontekstual (Cek Integritas / Gabung).
 - **Profil tokoh:** wajib consent, review hukum & netralitas; tidak memuat tokoh yang sedang menjadi peserta pemilu/pilkada (guardrail "Tidak endorse").
 - JSON-LD `Article`.
@@ -210,7 +210,7 @@ Tabs Mendatang/Arsip; filter jenis (kelas, training, podcast keliling, campus to
 **Isi:** kampanye publik ATTACK (mis. _"Integritas Dimulai dari Diri Kita"_, _"Berani Tolak Korupsi, Berani Perbaiki Negeri"_).
 
 - Listing: kampanye aktif (di atas) + arsip; kartu key visual.
-- Detail: headline kampanye (gaya poster: kapital, aksen merah), pesan kunci (dari messaging bank), ajakan tindakan konkret ("5 hal yang bisa kita lakukan hari ini" — format checklist), **materi unduh** (poster, carousel, story — PNG/PDF resmi), hashtag (`#ATTACK`, `#IntegritasUntukIndonesia`) dengan tombol salin, tautan ke akun sosial resmi, konten & kegiatan terkait, CTA Gabung Gerakan.
+- Detail: headline kampanye (gaya poster: kapital, aksen merah), pesan kunci (dari messaging bank), ajakan tindakan konkret ("5 hal yang bisa kita lakukan hari ini" — format checklist), **materi unduh** (poster, carousel, story — PNG/PDF resmi), hashtag (`#ATTACK`, `#IntegritasUntukIndonesia`) dengan tombol salin, tautan ke akun sosial resmi, konten & kegiatan terkait, CTA Gabung Aktivitas.
 - Guardrail: kampanye **nilai**, bukan kampanye politik; tidak menyebut tokoh/partai.
 - **AC:** [ ] Materi unduh memakai aset resmi (sesuai alur approval brand). [ ] Status aktif/selesai dihitung dari periode.
 
@@ -235,7 +235,7 @@ Layout `(secure)`: header ringkas, tombol **Keluar Cepat**, tanpa analytics, CSP
 | #   | Section                        | Isi                                                                                                                                                                                          |
 | --- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Hero ringkas                   | "Menemukan penyalahgunaan? Laporkan secara aman ke kanal resmi."                                                                                                                             |
-| 2   | **Pernyataan peran** (`Alert`) | _"ATTACK adalah gerakan edukasi, bukan lembaga penegak hukum atau investigasi kasus. Kami tidak menerima laporan. Halaman ini membantu Anda melapor dengan aman ke lembaga yang berwenang."_ |
+| 2   | **Pernyataan peran** (`Alert`) | _"ATTACK adalah wadah aktivitas edukasi, bukan lembaga penegak hukum atau investigasi kasus. Kami tidak menerima laporan. Halaman ini membantu Anda melapor dengan aman ke lembaga yang berwenang."_ |
 | 3   | **Kanal resmi**                | Kartu KPK · LAPOR! SP4N · Ombudsman RI · LPSK — ruang lingkup, dukungan anonim, tautan resmi ↗, tanggal verifikasi                                                                           |
 | 4   | "Ke mana saya melapor?"        | Pohon keputusan: dugaan tindak pidana korupsi → KPK/APH · pungli/layanan publik buruk → LAPOR!/Ombudsman · butuh perlindungan → LPSK                                                         |
 | 5   | **Panduan 5W+1H**              | Accordion: pertanyaan pemandu, contoh kurang baik vs baik, bukti pendukung (tabel di bawah)                                                                                                  |
@@ -270,11 +270,11 @@ Banner: _"Alat latihan — semua isian diproses hanya di perangkat Anda."_ Form 
 
 ---
 
-## 11. Gabung — `/gabung` (target CTA "Gabung Gerakan")
+## 11. Gabung — `/gabung` (target CTA "Gabung Aktivitas")
 
 | Jalur                   | Untuk                                                                                           | CTA (form eksternal)                                       |
 | ----------------------- | ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Relawan Gerakan         | Warga muda, publik                                                                              | Daftar Relawan                                             |
+| Relawan Aktivitas ATTACK         | Warga muda, publik                                                                              | Daftar Relawan                                             |
 | Peserta Integrity Class | Publik, komunitas                                                                               | Daftar Kelas                                               |
 | Training Instansi       | Aparatur, pejabat, instansi pemerintah                                                          | Ajukan Training                                            |
 | Mitra Edukasi           | Akademisi, lembaga pendidikan, organisasi kepemudaan, komunitas sipil, tokoh agama & masyarakat | Ajukan Kolaborasi (+ tautan Pedoman Kolaborasi)            |
@@ -290,7 +290,7 @@ Banner: _"Alat latihan — semua isian diproses hanya di perangkat Anda."_ Form 
 
 ## 12. Kontak — `/kontak`
 
-Alert pengalih ke `/lapor` ("ATTACK tidak menerima laporan kasus") · alamat (Jl. H. Sinen C1 No. 52, Ragunan, Pasar Minggu, Jakarta Selatan 12550) · email umum/media/kemitraan · telepon (bila disetujui) · peta statis + link · `mailto:` per keperluan · sosial media · CTA Gabung Gerakan. JSON-LD `ContactPoint`.
+Alert pengalih ke `/lapor` ("ATTACK tidak menerima laporan kasus") · alamat (Jl. H. Sinen C1 No. 52, Ragunan, Pasar Minggu, Jakarta Selatan 12550) · email umum/media/kemitraan · telepon (bila disetujui) · peta statis + link · `mailto:` per keperluan · sosial media · CTA Gabung Aktivitas. JSON-LD `ContactPoint`.
 
 ---
 

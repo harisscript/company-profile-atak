@@ -102,8 +102,8 @@ export interface SiteSettings extends BaseDocument<'siteSettings'> {
   hero: {
     headline: string;          // "Integritas Dimulai dari Diri Kita"
     highlight: string;         // "Diri Kita" → diwarnai merah
-    subheadline: string;       // "Gerakan edukasi publik untuk kepemimpinan bersih dan Indonesia bebas korupsi."
-    primaryCta: { label: string; href: string };    // Gabung Gerakan → /gabung
+    subheadline: string;       // "Wadah aktivitas edukasi publik untuk kepemimpinan bersih dan Indonesia bebas korupsi."
+    primaryCta: { label: string; href: string };    // Gabung Aktivitas → /gabung
     secondaryCta: { label: string; href: string };  // Pelajari Lebih Lanjut → /tentang
   };
   defaultSeo: { metaTitle: string; metaDescription: string; ogImage: MediaAsset };
@@ -135,7 +135,7 @@ export interface FeatureCard {
 }
 
 export type ExternalFormId =
-  | 'join-movement'            // relawan / Gabung Gerakan
+  | 'join-movement'            // relawan / Gabung Aktivitas
   | 'integrity-class'          // peserta kelas publik
   | 'institution-training'     // training instansi/aparatur
   | 'collaboration'            // mitra edukasi
@@ -176,7 +176,7 @@ export interface FaqItem extends BaseDocument<'faq'> { group: FaqGroup; question
 export interface BrandCore {
   strategicPremise: string;    // "Menyerang perilaku korupsi, bukan orang."
   identityStatement: string;   // "ATTACK adalah kumpulan Aparatur Negara …"
-  positioningStatement: string;// "ATTACK adalah gerakan edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi."
+  positioningStatement: string;// "ATTACK adalah wadah aktivitas edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi."
   purpose: string;
   vision: string;
   missions: string[];          // 5 poin

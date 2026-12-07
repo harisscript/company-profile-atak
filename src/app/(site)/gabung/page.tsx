@@ -10,7 +10,7 @@ import { buildMetadata } from "@/lib/seo";
 import type { ExternalFormId } from "@/types";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Gabung Gerakan",
+  title: "Gabung Aktivitas",
   description:
     "Bergabung dengan ATTACK sebagai relawan, peserta Integrity Class, mitra edukasi, media partner, atau mitra strategis — atau dukung lewat donasi sukarela.",
   path: "/gabung",
@@ -26,7 +26,7 @@ const PATHS: {
   note?: { label: string; href: string };
 }[] = [
   {
-    title: "Relawan Gerakan",
+    title: "Relawan Aktivitas ATTACK",
     who: "Warga muda dan publik umum",
     get: "Terlibat langsung dalam kampanye, kelas, dan aktivasi komunitas integritas.",
     icon: "users",
@@ -83,10 +83,10 @@ export default async function GabungPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Gabung gerakan"
+        eyebrow="Gabung aktivitas"
         title="Menaikkan standar integritas, bersama"
         description="Pilih cara Anda terlibat. Semua kolaborasi berada dalam koridor edukasi publik yang non-partisan."
-        crumbs={[{ label: "Gabung Gerakan", href: "/gabung" }]}
+        crumbs={[{ label: "Gabung Aktivitas", href: "/gabung" }]}
       />
       <Section tone="light">
         <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

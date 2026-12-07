@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = buildMetadata({
   title: "Tentang ATTACK",
   description:
-    "ATTACK adalah gerakan edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi — bukan penegak hukum, bukan lembaga investigasi, bukan alat politik.",
+    "ATTACK adalah wadah aktivitas edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi — bukan penegak hukum, bukan lembaga investigasi, bukan alat politik.",
   path: "/tentang",
 });
 
@@ -163,12 +163,12 @@ export default async function TentangPage() {
         </ul>
       </Section>
 
-      {/* Wisdom · Science · Spiritual */}
+      {/* Wisdom · Science · Spirit */}
       <Section tone="muted" aria-labelledby="pendekatan">
         <div className="mb-10 max-w-3xl space-y-3">
           <Eyebrow tone="red">Diferensiasi</Eyebrow>
           <h2 id="pendekatan" className="text-3xl font-extrabold md:text-4xl">
-            Wisdom · Science · Spiritual
+            Wisdom · Science · Spirit
           </h2>
           <p className="text-neutral-800">{bc.differentiation}</p>
         </div>

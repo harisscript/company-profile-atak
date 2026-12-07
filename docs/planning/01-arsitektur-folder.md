@@ -77,7 +77,7 @@ company-profile-atak/
 │   │   │   ├── media/
 │   │   │   │   ├── page.tsx                     # Media & Publikasi (press kit)
 │   │   │   │   └── siaran-pers/[slug]/page.tsx
-│   │   │   ├── gabung/page.tsx                  # target "Gabung Gerakan"
+│   │   │   ├── gabung/page.tsx                  # target "Gabung Aktivitas"
 │   │   │   ├── kontak/page.tsx
 │   │   │   └── kebijakan-privasi/page.tsx
 │   │   │
@@ -186,7 +186,7 @@ Semua `async`, filter `published` di layer ini, dibungkus `React.cache()`.
 - **`components/brand/`** (baru) — satu-satunya tempat aset & aturan visual brand (logo, motif). Mencegah logo dipakai tanpa aturan clear space/ukuran minimum.
 - **`public/brand/`** hanya berisi **file resmi** dari Brand Guardian (sesuai aturan "gunakan aset resmi, dilarang memodifikasi logo").
 - **Satu koleksi konten, banyak section** — `Content.section` memetakan ke `/artikel`, `/data-insight`, `/media/siaran-pers`; `ContentExplorer` dipakai ulang dengan preset berbeda.
-- **Redirect kampanye** di `next.config.ts`: `/gabung-gerakan`, `/cek`, `/kelas`, `/manifesto`, `/cara-melapor`, `/publikasi`.
+- **Redirect kampanye** di `next.config.ts`: `/gabung-aktivitas`, tautan lama `/gabung-gerakan`, `/cek`, `/kelas`, `/manifesto`, `/cara-melapor`, `/publikasi`.
 
 ---
 

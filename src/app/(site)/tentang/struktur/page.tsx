@@ -18,7 +18,7 @@ const BOARD_DESC: Record<(typeof BOARD_ORDER)[number], string> = {
   pembina: "Menetapkan arah, nilai, dan keputusan strategis lembaga.",
   pengawas: "Mengawasi pelaksanaan tata kelola dan akuntabilitas.",
   pengurus_harian: "Menjalankan program dan operasional sehari-hari.",
-  advisory_board: "Memberi masukan keahlian dan menjaga kredibilitas gerakan.",
+  advisory_board: "Memberi masukan keahlian dan menjaga kredibilitas setiap aktivitas.",
 };
 
 /** docs/planning/03-sitemap-spesifikasi-halaman.md §3.3 */

@@ -15,7 +15,7 @@ export const faqs: FaqItem[] = [
     group: "lapor",
     question: "Apakah ATTACK menerima laporan dugaan korupsi?",
     answer:
-      "Tidak. ATTACK adalah gerakan edukasi publik, bukan lembaga penegak hukum atau investigasi kasus. Halaman ini membantu Anda menyusun laporan dan menyampaikannya ke lembaga resmi yang berwenang.",
+      "Tidak. ATTACK adalah wadah aktivitas edukasi publik, bukan lembaga penegak hukum atau investigasi kasus. Halaman ini membantu Anda menyusun laporan dan menyampaikannya ke lembaga resmi yang berwenang.",
     order: 1,
   },
   {

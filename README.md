@@ -1,6 +1,6 @@
 # company-profile-atak
 
-Website company profile **ATTACK (Aksi Talenta Anti Korupsi)** — gerakan edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi.
+Website company profile **ATTACK (Aksi Talenta Anti Korupsi)** — wadah aktivitas edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi.
 
 > *Integritas bukan jargon, tetapi standar kepemimpinan publik.*
 

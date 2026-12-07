@@ -28,14 +28,14 @@ export const siteSettings: SiteSettings = {
   hero: {
     headline: "Integritas Dimulai dari Diri Kita",
     highlight: "Diri Kita",
-    subheadline: "Gerakan edukasi publik untuk kepemimpinan bersih dan Indonesia bebas korupsi.",
-    primaryCta: { label: "Gabung Gerakan", href: "/gabung" },
+    subheadline: "Wadah aktivitas edukasi publik untuk kepemimpinan bersih dan Indonesia bebas korupsi.",
+    primaryCta: { label: "Gabung Aktivitas", href: "/gabung" },
     secondaryCta: { label: "Pelajari Lebih Lanjut", href: "/tentang" },
   },
   defaultSeo: {
     metaTitle: "ATTACK — Integritas bukan jargon, tetapi standar kepemimpinan publik",
     metaDescription:
-      "ATTACK (Aksi Talenta Anti Korupsi) adalah gerakan edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi.",
+      "ATTACK (Aksi Talenta Anti Korupsi) adalah wadah aktivitas edukasi publik untuk kepemimpinan bersih, berintegritas, dan anti-korupsi.",
   },
   contact: {
     // KONFIRMASI: email berdomain resmi
@@ -139,7 +139,7 @@ export const navigation: NavItem[] = [
   { id: "nav-kontak", label: "Kontak", href: "/kontak", location: "both", order: 7 },
   {
     id: "nav-gabung",
-    label: "Gabung Gerakan",
+    label: "Gabung Aktivitas",
     href: "/gabung",
     location: "header",
     order: 8,
@@ -223,8 +223,8 @@ export const featureCards: FeatureCard[] = [
   },
   {
     id: "fc-gabung",
-    title: "Kontak / Gabung Gerakan",
-    description: "Hubungi kami atau bergabung menjadi bagian dari gerakan integritas.",
+    title: "Kontak / Gabung Aktivitas",
+    description: "Hubungi kami atau ambil bagian dalam aktivitas integritas kami.",
     icon: "mail",
     href: "/gabung",
     order: 8,

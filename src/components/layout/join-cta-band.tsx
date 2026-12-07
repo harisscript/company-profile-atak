@@ -22,12 +22,12 @@ export async function JoinCtaBand() {
             {org.brandCore.closingLine}
           </h2>
           <p className="text-neutral-300">
-            Jadilah bagian dari gerakan yang menaikkan standar integritas kepemimpinan publik.
+            Ambil bagian dalam setiap aktivitas yang menaikkan standar integritas kepemimpinan publik.
           </p>
         </div>
         <Button asChild variant="brand" size="cta">
           <Link href="/gabung">
-            Gabung Gerakan
+            Gabung Aktivitas
             <ArrowUpRight aria-hidden="true" />
           </Link>
         </Button>

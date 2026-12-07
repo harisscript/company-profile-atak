@@ -45,7 +45,7 @@ Status (UI saja): success `#15803D` · warning `#B45309` · info `#1D4ED8` · er
 ### 1.4 Aturan penggunaan
 - **Navy dominan (≈55%)** — sesuai brand identity, situs berkarakter gelap: header, hero, kartu fitur, band, footer berlatar navy.
 - **Putih (≈20%)** — section konten panjang & data (artikel, data & insight, legalitas, tabel) berlatar putih/`neutral-50` demi keterbacaan, seperti slide terang di deck Strategy.
-- **Merah (≈15%)** — *aksen untuk penekanan*: CTA utama "Gabung Gerakan", kata kunci di headline, kartu sorotan (mis. KALEIDOSKOP), garis diagonal. Maksimal **1 tombol merah per viewport**.
+- **Merah (≈15%)** — *aksen untuk penekanan*: CTA utama "Gabung Aktivitas", kata kunci di headline, kartu sorotan (mis. KALEIDOSKOP), garis diagonal. Maksimal **1 tombol merah per viewport**.
 - **Emas (≈10%)** — *aksen strategis*: eyebrow/label section, nomor, angka statistik, ikon, panah ke atas, lingkaran nomor.
 - Pola **merah–emas bergantian** untuk urutan (nilai, langkah) dan garis aksen di bawah judul.
 - Informasi tidak hanya lewat warna.
@@ -163,7 +163,7 @@ Level 6  Pages
 ### Varian kunci
 | Komponen | Varian |
 |---|---|
-| `Button` | **`primary`** (merah, teks putih bold, ikon ↗ — "Gabung Gerakan") · `outline-light` (garis putih di navy — "Pelajari Lebih Lanjut") · `outline-dark` · `gold` (emas, teks navy) · `ghost` · `link` (emas di navy: "Selengkapnya →") |
+| `Button` | **`primary`** (merah, teks putih bold, ikon ↗ — "Gabung Aktivitas") · `outline-light` (garis putih di navy — "Pelajari Lebih Lanjut") · `outline-dark` · `gold` (emas, teks navy) · `ghost` · `link` (emas di navy: "Selengkapnya →") |
 | `Section` | `tone="navy"` · `tone="light"` · `tone="red"` (band sorotan singkat) |
 | `Card` | `navy` · `light` · `highlight-red` (KALEIDOSKOP, core message) · `accent-left` (garis tepi merah/emas) |
 | `Badge` | `status-active/upcoming/planned/done` · `category` · `differentiation` (navy/merah/emas untuk "Bukan …") |
@@ -176,13 +176,13 @@ State wajib: default · hover · focus-visible (ring 2px emas di navy, ring navy
 
 | Lokasi | CTA |
 |---|---|
-| Header | **Gabung Gerakan ↗** (merah, kanan) |
-| Hero | Gabung Gerakan (merah) + Pelajari Lebih Lanjut (outline) |
+| Header | **Gabung Aktivitas ↗** (merah, kanan) |
+| Hero | Gabung Aktivitas (merah) + Pelajari Lebih Lanjut (outline) |
 | Kartu fitur | "Selengkapnya →" (link emas) |
 | Halaman program | CTA program (sticky bottom di mobile) |
-| Cek Integritas Pemimpin | "Mulai Cek" + setelah selesai: "Ikut Integrity Class" / "Gabung Gerakan" |
-| Kampanye | Unduh materi + Gabung Gerakan |
-| JoinCtaBand (sebelum footer) | Gabung Gerakan — tidak tampil di `/lapor/*` |
+| Cek Integritas Pemimpin | "Mulai Cek" + setelah selesai: "Ikut Integrity Class" / "Gabung Aktivitas" |
+| Kampanye | Unduh materi + Gabung Aktivitas |
+| JoinCtaBand (sebelum footer) | Gabung Aktivitas — tidak tampil di `/lapor/*` |
 | "Lapor Penyalahgunaan" | Kartu fitur di Home, menu mobile, footer, Kontak — **bukan** tombol merah di header |
 
 ---
